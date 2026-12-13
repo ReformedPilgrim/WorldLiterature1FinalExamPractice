@@ -1,0 +1,1256 @@
+<title>World Lit exam ladder</title>
+<meta name="claude:search" content="A set of six practice exams for a World Literature I final, covering Greek tragedy, Plato, Virgil, Ovid, Augustine, Dante, the Bhagavad-Gita and the Koran. Every exam has the same questions, and they get harder from all multiple choice to all typed fill-in-the-blank. Looks like a Canvas quiz with a question navigator, flags, timer and a graded review.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&family=Literata:opsz,wght@7..72,400;7..72,600;7..72,700&display=swap">
+<style>
+/* Layout: a calm quiz shell. Home is a ladder of six exam rows; an exam is one question at a time with a navigator rail. */
+:root {
+  --bg: #f1f4f7;
+  --surface: #ffffff;
+  --surface2: #e7ecf1;
+  --line: #d3dae2;
+  --line-strong: #98a6b5;
+  --fg: #15202b;
+  --muted: #566475;
+  --accent: #1c5a9c;
+  --accent-fg: #ffffff;
+  --accent-soft: #dbe8f6;
+  --good: #17744a;
+  --good-soft: #def2e6;
+  --bad: #b02f39;
+  --bad-soft: #f8e0e2;
+  --warn: #8d5f00;
+  --warn-soft: #f8edcc;
+  --serif: 'Literata', Georgia, 'Times New Roman', serif;
+  --sans: 'Instrument Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --radius: 10px;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0f151c; --surface: #17202a; --surface2: #202b37; --line: #2b3745; --line-strong: #5d7086;
+    --fg: #e6edf4; --muted: #9aaabb; --accent: #6eaae9; --accent-fg: #0a1622; --accent-soft: #1b3652;
+    --good: #5fd39b; --good-soft: #163826; --bad: #ff8d96; --bad-soft: #3d1d21; --warn: #e9bb52; --warn-soft: #3a2f13;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0f151c; --surface: #17202a; --surface2: #202b37; --line: #2b3745; --line-strong: #5d7086;
+  --fg: #e6edf4; --muted: #9aaabb; --accent: #6eaae9; --accent-fg: #0a1622; --accent-soft: #1b3652;
+  --good: #5fd39b; --good-soft: #163826; --bad: #ff8d96; --bad-soft: #3d1d21; --warn: #e9bb52; --warn-soft: #3a2f13;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html, body { margin: 0; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--sans); font-size: 16px; line-height: 1.5;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  padding-block: 0 48px;
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 30; background: var(--surface); }
+button { font: inherit; color: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 4px; }
+.wrap { max-width: 1120px; margin: 0 auto; }
+h1, h2, h3 { font-family: var(--serif); text-wrap: balance; margin: 0; }
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 42px; padding: 0 18px; border-radius: 8px; border: 1px solid var(--line-strong);
+  background: var(--surface); font-weight: 600; font-size: 15px; text-decoration: none; color: var(--fg);
+}
+.btn:hover { background: var(--surface2); }
+.btn.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.btn.primary:hover { filter: brightness(1.08); }
+.btn.quiet { border-color: transparent; background: transparent; color: var(--muted); }
+.btn.quiet:hover { background: var(--surface2); color: var(--fg); }
+.btn.small { min-height: 34px; padding: 0 12px; font-size: 14px; }
+.btn[disabled] { opacity: .45; cursor: default; }
+svg.i { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+/* ---------- home ---------- */
+.hero { padding-top: 40px; padding-bottom: 8px; }
+.kicker { font-size: 13px; letter-spacing: .09em; text-transform: uppercase; font-weight: 600; color: var(--accent); }
+.hero h1 { font-size: clamp(30px, 5.2vw, 48px); line-height: 1.1; margin-top: 10px; font-weight: 700; }
+.hero p { max-width: 62ch; color: var(--muted); font-size: 17px; margin: 14px 0 0; }
+.facts { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-variant-numeric: tabular-nums; }
+.facts b { font-family: var(--serif); font-size: 22px; font-weight: 700; margin-right: 6px; }
+.facts span { color: var(--muted); font-size: 14px; }
+.ladder { display: grid; gap: 12px; margin-top: 30px; padding: 0; list-style: none; }
+.rung {
+  display: grid; grid-template-columns: 64px 1fr auto; gap: 8px 20px; align-items: center;
+  background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px;
+}
+.rung .num { font-family: var(--serif); font-size: 34px; font-weight: 700; color: var(--accent); line-height: 1; }
+.rung .num small { display: block; font-family: var(--sans); font-size: 11px; font-weight: 600; letter-spacing: .09em; text-transform: uppercase; color: var(--muted); margin-bottom: 4px; }
+.rung h2 { font-size: 20px; font-weight: 600; }
+.rung p { margin: 4px 0 0; color: var(--muted); font-size: 15px; max-width: 64ch; }
+.mix { display: flex; align-items: center; gap: 12px; margin-top: 12px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.mixbar { display: flex; width: 220px; max-width: 100%; height: 10px; border-radius: 5px; overflow: hidden; background: var(--accent-soft); }
+.mixbar i { display: block; background: var(--accent); }
+.mix .key { display: inline-flex; align-items: center; gap: 6px; }
+.mix .key::before { content: ""; width: 10px; height: 10px; border-radius: 2px; background: var(--accent); }
+.mix .key.mc::before { background: var(--accent-soft); outline: 1px solid var(--line-strong); outline-offset: -1px; }
+.rung .act { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; text-align: right; }
+.status { font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.status b { color: var(--fg); }
+.pill { display: inline-block; padding: 1px 9px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--good-soft); color: var(--good); }
+.foot-note { margin-top: 26px; color: var(--muted); font-size: 14px; max-width: 70ch; }
+@media (max-width: 720px) {
+  .rung { grid-template-columns: 1fr; padding: 16px; }
+  .rung .num { display: flex; align-items: baseline; gap: 10px; font-size: 30px; }
+  .rung .num small { margin: 0; }
+  .rung .act { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; flex-wrap: wrap; }
+}
+
+/* ---------- top bar ---------- */
+.topbar {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  margin: 0 calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+  background: var(--surface); border-bottom: 1px solid var(--line);
+}
+.topbar .in { max-width: 1120px; margin: 0 auto; display: flex; align-items: center; gap: 12px; }
+.topbar .title { font-weight: 600; flex: 1; min-width: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.topbar .title span { color: var(--muted); font-weight: 500; }
+.timer { display: inline-flex; align-items: center; gap: 6px; font-variant-numeric: tabular-nums; font-weight: 600; color: var(--muted); font-size: 15px; }
+.only-narrow { display: none; }
+@media (max-width: 900px) { .only-narrow { display: inline-flex; } .topbar .title span { display: none; } }
+@media (max-width: 520px) { .topbar .btn.quiet:not(.only-narrow) span { display: none; } .topbar .in { gap: 8px; } }
+
+/* ---------- intro ---------- */
+.intro { max-width: 760px; margin: 36px auto 0; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 28px clamp(18px, 4vw, 36px); }
+.intro h1 { font-size: clamp(26px, 4vw, 34px); line-height: 1.15; margin-top: 8px; }
+.intro .lead { color: var(--muted); font-size: 17px; margin: 12px 0 0; }
+.spec { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 24px 0; }
+.spec div { border: 1px solid var(--line); border-radius: 8px; padding: 12px 14px; }
+.spec b { display: block; font-family: var(--serif); font-size: 24px; font-variant-numeric: tabular-nums; }
+.spec span { color: var(--muted); font-size: 13px; }
+.rules { margin: 0 0 24px; padding-left: 20px; color: var(--fg); }
+.rules li { margin: 6px 0; }
+.btnrow { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
+
+/* ---------- taking ---------- */
+.exam { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 24px; margin-top: 24px; align-items: start; }
+@media (max-width: 900px) { .exam { grid-template-columns: minmax(0, 1fr); } }
+.qcard { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); }
+.qhead { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; padding: 14px 22px; border-bottom: 1px solid var(--line); background: var(--surface2); border-radius: var(--radius) var(--radius) 0 0; }
+.qhead .qn { font-weight: 700; font-size: 17px; }
+.qhead .sec { font-size: 13px; color: var(--muted); }
+.qhead .pts { margin-left: auto; font-size: 13px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.flagbtn { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: var(--surface); border-radius: 99px; padding: 3px 12px 3px 9px; font-size: 13px; font-weight: 600; color: var(--muted); }
+.flagbtn[aria-pressed="true"] { background: var(--warn-soft); border-color: var(--warn); color: var(--warn); }
+.flagbtn[aria-pressed="true"] svg { fill: currentColor; }
+.qbody { padding: 24px 26px 8px; }
+.prompt { font-family: var(--serif); font-size: clamp(19px, 2.4vw, 22px); line-height: 1.4; font-weight: 600; margin: 0 0 18px; text-wrap: pretty; max-width: 62ch; }
+.lines { font-family: var(--serif); font-size: 18px; line-height: 2.15; max-width: 66ch; }
+.lines p { margin: 0; }
+.lines p.note-line { color: var(--muted); }
+input.blank {
+  font: inherit; font-family: var(--serif); color: var(--accent); font-weight: 600;
+  width: 12ch; min-width: 9ch; max-width: 100%;
+  background: transparent; border: 0; border-bottom: 2px solid var(--line-strong); border-radius: 0;
+  padding: 0 4px; margin: 0 2px; text-align: center; line-height: 1.5;
+}
+input.blank::placeholder { color: var(--muted); font-weight: 400; opacity: .7; }
+input.blank:hover { border-bottom-color: var(--fg); }
+input.blank:focus { outline: none; border-bottom-color: var(--accent); background: var(--accent-soft); }
+.slot {
+  display: inline-block; min-width: 9ch; padding: 0 6px; margin: 0 2px; text-align: center; font-weight: 600;
+  border-bottom: 2px dashed var(--line-strong); color: var(--muted); line-height: 1.5;
+}
+.slot.filled { color: var(--accent); border-bottom-style: solid; border-bottom-color: var(--accent); }
+.slot .bn { font-family: var(--sans); font-size: 11px; font-weight: 700; color: var(--accent-fg); background: var(--muted); border-radius: 99px; padding: 1px 6px; margin-right: 6px; vertical-align: 2px; }
+.slot.filled .bn { background: var(--accent); }
+.choices { display: grid; gap: 18px; padding: 8px 26px 26px; margin-top: 10px; }
+fieldset { border: 0; margin: 0; padding: 0; min-width: 0; }
+legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; color: var(--muted); padding: 0; margin-bottom: 8px; }
+.optgrid { display: grid; gap: 8px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 560px) { .optgrid { grid-template-columns: minmax(0, 1fr); } }
+.opt { position: relative; display: flex; align-items: center; gap: 12px; padding: 11px 14px; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); cursor: pointer; min-height: 48px; }
+.opt:hover { border-color: var(--line-strong); background: var(--surface2); }
+.opt input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.opt .letter { flex: none; width: 26px; height: 26px; border-radius: 50%; border: 1.5px solid var(--line-strong); display: grid; place-items: center; font-size: 12px; font-weight: 700; color: var(--muted); }
+.opt .txt { min-width: 0; overflow-wrap: anywhere; font-weight: 500; }
+.opt:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+.opt:has(input:checked) .letter { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.opt:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.qfoot { display: flex; justify-content: space-between; gap: 10px; padding: 14px 22px; border-top: 1px solid var(--line); }
+
+.bank { margin-bottom: 16px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 0 18px; }
+.bank summary { cursor: pointer; padding: 12px 0; font-weight: 600; display: flex; gap: 10px; align-items: baseline; }
+.bank summary small { color: var(--muted); font-weight: 500; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; padding: 2px 0 16px; }
+.chip { border: 1px solid var(--line-strong); background: var(--surface2); border-radius: 99px; padding: 4px 12px; font-size: 14px; font-weight: 500; }
+.chip:hover { border-color: var(--accent); background: var(--accent-soft); }
+.chip.used { opacity: .4; text-decoration: line-through; }
+
+.side { position: sticky; top: calc(env(safe-area-inset-top, 0px) + 66px); background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 16px; max-height: calc(100vh - 90px); overflow: auto; }
+.side h3 { font-family: var(--sans); font-size: 13px; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); font-weight: 700; }
+.side .prog { margin: 8px 0 14px; font-size: 14px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.side .bar { height: 6px; background: var(--surface2); border-radius: 3px; overflow: hidden; margin-top: 6px; }
+.side .bar i { display: block; height: 100%; background: var(--accent); }
+.nsec { margin: 14px 0 6px; font-size: 12px; font-weight: 600; color: var(--muted); }
+.ngrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(38px, 1fr)); gap: 5px; }
+.nb { position: relative; height: 36px; border: 1px solid var(--line); background: var(--surface); border-radius: 6px; font-size: 13px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--muted); }
+.nb:hover { border-color: var(--line-strong); }
+.nb.part { background: var(--accent-soft); color: var(--accent); }
+.nb.done { background: var(--accent); border-color: var(--accent); color: var(--accent-fg); }
+.nb.cur { outline: 2px solid var(--fg); outline-offset: 1px; }
+.nb.flag::after { content: ""; position: absolute; top: -4px; right: -4px; width: 11px; height: 11px; border-radius: 50%; background: var(--warn); border: 2px solid var(--surface); }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 16px; font-size: 12px; color: var(--muted); }
+.legend span { display: inline-flex; gap: 6px; align-items: center; }
+.legend i { width: 12px; height: 12px; border-radius: 3px; border: 1px solid var(--line-strong); display: inline-block; }
+.legend i.d { background: var(--accent); border-color: var(--accent); }
+.legend i.p { background: var(--accent-soft); }
+.legend i.f { background: var(--warn); border-radius: 50%; border-color: var(--warn); }
+@media (max-width: 900px) {
+  .side { position: fixed; inset: calc(env(safe-area-inset-top, 0px) + 56px) 12px 12px 12px; z-index: 25; max-height: none; display: none; box-shadow: 0 12px 40px rgba(0,0,0,.35); }
+  .side.open { display: block; }
+}
+
+/* ---------- modal ---------- */
+.scrim { position: fixed; inset: 0; z-index: 40; background: rgba(8, 14, 20, .55); display: grid; place-items: center; padding: 16px; }
+.modal { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; max-width: 440px; width: 100%; }
+.modal h2 { font-size: 22px; }
+.modal p { color: var(--muted); margin: 10px 0 20px; }
+
+/* ---------- results ---------- */
+.score { display: grid; grid-template-columns: auto 1fr; gap: 28px; align-items: center; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px clamp(18px, 4vw, 34px); margin-top: 28px; }
+.ring { width: 132px; height: 132px; border-radius: 50%; display: grid; place-items: center; background: conic-gradient(var(--ringc, var(--accent)) calc(var(--pct) * 1%), var(--surface2) 0); }
+.ring div { width: 104px; height: 104px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; font-family: var(--serif); font-size: 34px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.score h1 { font-size: clamp(24px, 3.6vw, 32px); }
+.score .sub { color: var(--muted); margin: 6px 0 16px; font-variant-numeric: tabular-nums; }
+@media (max-width: 560px) { .score { grid-template-columns: 1fr; justify-items: start; } }
+.secrows { display: grid; gap: 10px; background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; margin-top: 16px; }
+.secrow { display: grid; grid-template-columns: minmax(120px, 260px) 1fr 64px; gap: 14px; align-items: center; font-size: 14px; }
+.secrow .bar { height: 8px; border-radius: 4px; background: var(--bad-soft); overflow: hidden; }
+.secrow .bar i { display: block; height: 100%; background: var(--good); }
+.secrow .v { text-align: right; font-variant-numeric: tabular-nums; color: var(--muted); }
+@media (max-width: 560px) { .secrow { grid-template-columns: 1fr 56px; } .secrow .bar { grid-column: 1 / -1; order: 3; } }
+.filters { display: flex; flex-wrap: wrap; gap: 8px; margin: 28px 0 14px; align-items: center; }
+.filters h2 { font-size: 22px; margin-right: auto; }
+.seg { display: inline-flex; border: 1px solid var(--line-strong); border-radius: 8px; overflow: hidden; }
+.seg button { border: 0; background: var(--surface); padding: 7px 14px; font-size: 14px; font-weight: 600; color: var(--muted); }
+.seg button + button { border-left: 1px solid var(--line-strong); }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-fg); }
+.rv-list { display: grid; gap: 12px; }
+.rv { background: var(--surface); border: 1px solid var(--line); border-left: 5px solid var(--line-strong); border-radius: var(--radius); padding: 16px 20px 14px; }
+.rv.ok { border-left-color: var(--good); }
+.rv.part { border-left-color: var(--warn); }
+.rv.bad { border-left-color: var(--bad); }
+.rv .rh { display: flex; gap: 10px; align-items: baseline; font-size: 13px; color: var(--muted); margin-bottom: 6px; flex-wrap: wrap; }
+.rv .rh b { color: var(--fg); font-size: 15px; }
+.rv .tag { font-weight: 700; padding: 1px 9px; border-radius: 99px; font-size: 12px; }
+.rv.ok .tag { background: var(--good-soft); color: var(--good); }
+.rv.part .tag { background: var(--warn-soft); color: var(--warn); }
+.rv.bad .tag { background: var(--bad-soft); color: var(--bad); }
+.rv .prompt { font-size: 17px; margin-bottom: 8px; }
+.rv .lines { font-size: 17px; line-height: 2.1; }
+.rb { display: inline-flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; padding: 0 8px; margin: 0 2px; border-radius: 6px; font-weight: 600; font-family: var(--serif); }
+.rb.ok { background: var(--good-soft); color: var(--good); }
+.rb.no { background: var(--bad-soft); color: var(--bad); }
+.rb.no .u { text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.rb .u.none { font-style: italic; font-weight: 400; text-decoration: none; }
+.rb .k { font-family: var(--sans); font-size: 13px; font-weight: 600; color: var(--fg); background: var(--surface); border: 1px solid var(--line); border-radius: 5px; padding: 0 7px; line-height: 1.6; }
+.rb .k::before { content: "Answer: "; color: var(--muted); font-weight: 500; }
+.rb .k em { font-style: normal; color: var(--muted); font-weight: 500; }
+.rb button.ovr { font-family: var(--sans); font-size: 12px; font-weight: 600; border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); border-radius: 5px; padding: 0 7px; line-height: 1.6; }
+.rb button.ovr:hover { background: var(--accent-soft); }
+.rb .own { font-family: var(--sans); font-size: 12px; font-weight: 600; }
+.rnote { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.empty { color: var(--muted); padding: 30px; text-align: center; background: var(--surface); border: 1px dashed var(--line-strong); border-radius: var(--radius); }
+@media (prefers-reduced-motion: no-preference) { .rung, .qcard, .rv { transition: border-color .15s; } .rung:hover { border-color: var(--line-strong); } }
+</style>
+<div id="app"></div>
+<script>
+// Question bank for World Literature I final exam.
+// Blank syntax: {{answer|alt|alt ~ kind ~ distractor|distractor ~ extra}}
+//   kind: y = year/number, n = proper name, t = single term, p = phrase
+//   extra: g:id (unordered group, shared options) | s:id (ordered, shared options) | ph:X (placeholder hint)
+const BANK = [];
+let _sec = null;
+function sec(id, title) { _sec = { id, title }; }
+function Q(prompt, ...lines) { BANK.push({ sec: _sec, prompt, lines }); }
+
+sec('approaches', 'Christian Approaches to Literature');
+Q(`Name the three common but faulty "Christian" approaches to the study of literature in the order presented in class. (One word for each question.)`,
+  `{{Isolation~t~Separation|Assimilation|Rejection|Withdrawal}}.`,
+  `{{Integration~t~Imitation|Accommodation|Synthesis|Adaptation}}.`,
+  `{{Compartmentalization~t~Secularization|Fragmentation|Contextualization|Condemnation}}.`);
+Q(`What are the strengths and weaknesses of the approach 1?`,
+  `Strength: concern for {{sanctification~t~salvation|evangelism|tradition|knowledge}}.`,
+  `Weaknesses:`,
+  `Impossible to {{do~t~avoid|define|discern|forget}} and to achieve {{sanctification~t~perfection|salvation|unity|learning}}.`,
+  `Monastic {{disinterest~t~zeal|involvement|fervor|enthusiasm}} in transforming culture.`);
+Q(`What are the strengths and weaknesses of the approach 2?`,
+  `Strength: concern for transforming {{culture~t~the church|the self|scripture|the academy}}.`,
+  `Weakness: {{Compromise~t~Isolation|Legalism|Pride|Silence}}.`);
+Q(`What are the strengths and weaknesses of the approach 3?`,
+  `Strengths:`,
+  `Neither of the above two positions`,
+  `Maintaining clear {{conscience~t~boundaries|doctrine|standards|priorities}},`,
+  `Weakness: Not knowing how to live a Christian life.`);
+Q(`What is the nature of sin?`,
+  `Sin is in us, not in an {{object~t~idea|institution|action|environment}}.`);
+Q(`List the three biblical approaches to the study of literature,`,
+  `Critical {{Discernment~t~Analysis|Suspicion|Evaluation|Judgment}}.`,
+  `Cultural {{Testimony~t~Transformation|Critique|Engagement|Relevance}}.`,
+  `Personal {{Enjoyment~t~Devotion|Application|Reflection|Obedience}}.`);
+Q(`Give one Scriptural support for each of the three biblical approaches to the study of literature. (Please spell out the Bible books and follow the biblical passage citation convention, e.g., "Genesis 1:1.)`,
+  `Critical discernment: {{1 Thessalonians 5:21|1 Thess 5:21|1 Thess. 5:21|First Thessalonians 5:21~n~John 3:16|Genesis 1:27|Psalm 23:1|Matthew 28:19}}.`,
+  `Cultural testimony: {{Philippians 4:8~n~Galatians 5:22|Romans 8:28|Proverbs 3:5|Joshua 1:9}}.`,
+  `Personal enjoyment: {{1 Timothy 6:17|1 Tim 6:17|1 Tim. 6:17|First Timothy 6:17~n~Job 38:4|Hebrews 11:1|Luke 15:11|Isaiah 40:8}}.`);
+
+sec('homer', "Homer and The Iliad");
+Q(`What is the approximate date of the writing of Homer's The Iliad? (Insert a number.)`,
+  `{{8~y}}th century B.C.`);
+Q(`What one thing is certain about Homer?`,
+  `That {{nothing~t~his blindness|his birthplace|his name|his authorship}} is certain.`);
+Q(`Who is Heinrich Schliemann?`,
+  `A {{German~n~Greek|British|Turkish|Italian}} archaeologist who excavated {{Troy~n~Knossos|Pompeii|Carthage|Delphi}}.`);
+Q(`What is the name of the literary period in Greek literature during which The Iliad was written?`,
+  `{{Pre-classical|Preclassical|Pre classical~n~Classical|Hellenistic|Roman|Medieval}}  period.`);
+Q(`Name the four genres of the Classical Greek literature.`,
+  `Poetry (Epic and Lyric).`,
+  `Drama (Tragedy and Comedy).`,
+  `{{History~t~Oratory|Satire|Mythology|Geography~g:genres}}.`,
+  `{{Philosophy~t~Oratory|Satire|Mythology|Geography~g:genres}}.`);
+Q(`What are the differences between the epic and the lyric?`,
+  `In terms of their length, the epic is {{long~t~short|simple|brief|plain}}, and the lyric is {{short~t~long|epic|heroic|elaborate}}.`,
+  `In terms of their subject matter, the epic deals with an epic hero, and the lyric deals with mundane life.`,
+  `In terms of the act of knowing, the epic deals with {{differentiation~t~identification|imagination|memorization|speculation}}, and the lyric deals with {{identification~t~differentiation|intuition|reflection|abstraction}}.`);
+Q(`What is the theme of The Iliad?`,
+  `{{Honor|Honour~t~Fate|Justice|Piety|Revenge}}.`);
+Q(`What are the two Greek words that describe the above theme? [Please omit the diacritical (or "accent") marks on the last vowels of each word.]`,
+  `One that relates to the giving of good name: {{Arete~n~Logos|Hubris|Philia|Eros}}.`,
+  `One that relates to the giving of material gifts: {{Time~n~Nomos|Telos|Pathos|Ethos}}.`);
+Q(`Which one of the two was more important to the ancients?`,
+  `{{Arete~n~Time|Logos|Eros|Ethos}}.`);
+Q(`What are the two courses of life that Achilles had the chance to choose?`,
+  `Long {{peaceful~t~wealthy|lonely|obscure|dangerous}} life or short, {{eventful~t~quiet|safe|boring|comfortable}} life (with honor).`);
+Q(`Name and define the three major public speeches in ancient Greece.`,
+  `The {{Forensic~t~Deliberative|Epideictic|Poetic|Rhetorical}} discourse: the speech delivered at the court of {{law~t~Athens|Zeus|the king|war}}.`,
+  `The {{Deliberative~t~Forensic|Epideictic|Poetic|Lyrical}} discourse: the speech delivered at the {{political~t~religious|military|tribal|royal}} assembly.`,
+  `The {{Epideictic~t~Forensic|Deliberative|Poetic|Heroic}} discourse: the speech delivered at the {{funeral~t~wedding|banquet|temple|festival}}.`);
+Q(`Which one of the three is the most important to the ancients?`,
+  `{{3|three|Epideictic~y~1|2|4}} (Give the number from the above three.)`);
+Q(`Why is this?`,
+  `Because this speech {{validates~t~ends|judges|records|dramatizes}} [Insert a verb] one's life.`);
+
+sec('aeschylus', 'Aeschylus and The Eumenides');
+Q(`What are the dates of Aeschylus's birth and death?`,
+  `{{524~y}}?-{{456~y}}B.C.`);
+Q(`Aeschylus was called the father of what?`,
+  `{{Tragedy~t~Comedy|Epic|History|Democracy|Lyric}}`);
+Q(`What innovation did Aeschylus introduce to the performance of drama?`,
+  `He brought in the {{second~t~first|third|fourth|fifth}} actor.`);
+Q(`What did Cleisthenes do in 510 B.C.?`,
+  `He reintroduced {{democracy~t~tyranny|oligarchy|monarchy|the theater}} to Athens.`);
+Q(`Name one of the two battles that Aeschylus fought against the Persians.`,
+  `The Battle of {{Marathon|Salamis~n~Salamis|Thermopylae|Actium|Cannae}}.`);
+Q(`In what festival of what century did the Greek tragedy originate?`,
+  `The {{Dionysian|Dionysia|City Dionysia|Dionysus~n~Panathenaic|Olympic|Eleusinian|Pythian}} festival of {{6~y}}th century B.C.`);
+Q(`Name the two gods that represent the tension in life (which tragedy attempted to resolve).`,
+  `{{Apollo~n~Zeus|Athena|Hermes|Ares~g:gods}} and {{Dionysus|Dionysos|Bacchus~n~Zeus|Athena|Hermes|Ares~g:gods}}.`);
+Q(`Which of the two above represented individuality, rationality, culture, and masculinity?`,
+  `{{Apollo~n~Dionysus|Zeus|Athena|Hades}}`);
+Q(`Which of the two represented group/mob mentality, madness, nature, and femininity?`,
+  `{{Dionysus|Dionysos|Bacchus~n~Apollo|Hades|Pan|Ares}}`);
+Q(`What is the theme of The Eumenides?`,
+  `{{Justice~t~Revenge|Honor|Fate|Mercy}}.`);
+Q(`What is the simple definition of the above given in class?`,
+  `{{Righting~t~Avenging|Forgiving|Punishing|Ignoring}} the wrong.`);
+Q(`Aeschylus's The Oresteia Trilogy (of which The Eumenides is part three) is called a parable of what?`,
+  `A parable of {{Democracy~t~Monarchy|Tyranny|Revenge|Empire}}.`);
+Q(`What is the name of the law of justice that the Furies represent?`,
+  `The law of equal {{retaliation|retribution~t~inheritance|representation|taxation|opportunity}} (lex talionis).`);
+Q(`What does "Eumenides" mean?`,
+  `The {{Kind~t~Dead|Love|Grim|Wise}}ly ones.`);
+Q(`Democracy replaces aristocratic/individual justice with what kind of justice?`,
+  `{{Communal~t~Divine|Royal|Military|Priestly}} justice.`);
+
+sec('tragedians', 'Euripides, Sophocles and Medea');
+Q(`What are the dates of Euripides's birth and death?`,
+  `Birth: {{480~y}} B.C.`,
+  `Death: {{406~y}} B.C.`);
+Q(`What innovation did Sophocles introduce to drama?`,
+  `He introduced the {{third~t~second|fourth|fifth|sixth}} actor to the play.`);
+Q(`What innovation did Euripides introduce to drama?`,
+  `He introduced the {{introduction|prologue~t~chorus|epilogue|mask|stage}} to the play.`);
+Q(`Identify the contrastive theme of the three great tragedians.`,
+  `Who presents the theme of culture triumphing over nature?`,
+  `{{Aeschylus~n~Sophocles|Euripides|Aristophanes}}`,
+  `Who presents the theme of nature and culture at a stalemate?`,
+  `{{Sophocles~n~Aeschylus|Euripides|Aristophanes}}`,
+  `Who presents the theme of nature triumphing over culture?`,
+  `{{Euripides~n~Aeschylus|Sophocles|Aristophanes}}`);
+Q(`Euripides was convicted and exiled for what crime?`,
+  `{{Impiety~t~Treason|Murder|Cowardice|Bribery}}.`);
+Q(`Why was being exiled the worst punishment one could receive in ancient Greece?`,
+  `Because it causes one to lose one's {{honor|honour~t~wealth|health|wisdom|gods}}.`);
+Q(`Name the war that began in 431 B.C., the same year when Medea was performed.`,
+  `The {{Peloponnesian~n~Trojan|Persian|Punic|Civil}} War.`);
+Q(`In this war, against which city-state did Athens fight (and eventually lost)?`,
+  `{{Sparta~n~Troy|Carthage|Rome|Persepolis}}.`);
+Q(`Name the theme of Medea.`,
+  `{{Passion~t~Honor|Justice|Destiny|Piety}}.`);
+Q(`What is its definition given in class?`,
+  `Emotion in {{excess~t~moderation|reason|silence|conflict}}.`);
+Q(`Name and briefly describe the three characteristics of Medea that separated her from the ordinary citizens of the ancient Greek city-state (polis).`,
+  `She was a {{woman~t~queen|mother|slave|child}}: no right to {{vote~t~speak|fight|travel|worship}}.`,
+  `She was a {{foreigner~t~slave|widow|queen|citizen}}: she was non-{{Greek~n~Roman|Persian|Spartan|Egyptian}}.`,
+  `She was a {{witch~t~goddess|priestess|mother|queen}}: she was a worshipper of {{alien~t~Olympian|state|ancestral|Roman}} religion.`);
+Q(`1 Timothy 2:15 says that women/wives are delivered from what when they raise godly children?`,
+  `They are delivered from {{dishonor|dishonour~t~death|poverty|judgment|exile}} (of originally being deceived).`);
+
+sec('plato', 'Plato and Socrates');
+Q(`What are the dates of Plato's birth and death?`,
+  `{{429~y}}-{{347~y}}B.C.`);
+Q(`What is the name of the school that Plato founded after he returned to Athens? (1)`,
+  `The {{Academy~n~Lyceum|Stoa|Garden|Museum}}.`);
+Q(`What is the name that Plato uses to describe the world that is more real than the (phenomenal) reality?`,
+  `{{Ideal|Forms|The Forms|Ideas|Idea|World of Forms~t~Material|Natural|Phenomenal|Sensory}}`);
+Q(`What is the Socratic Dialectic?`,
+  `A {{question/answer|question and answer|question-answer|questioning~p~lecture|memorization|storytelling|reading}} mode of teaching.`);
+Q(`What is another name for this method?`,
+  `The {{Maieutics|Maieutic|Maieutic method~t~Syllogism|Rhetoric|Hermeneutics|Heuristics}} (midwifery).`);
+Q(`What kind of knowledge does it assume?`,
+  `The {{soul~t~body|sense|book|God}}-knowledge.`);
+Q(`What allegory describes Plato's philosophy the best?`,
+  `The allegory of the {{Cave~n~Garden|Mountain|River|Labyrinth}}.`);
+Q(`What are Plato's tripartite divisions of the soul? List them from the least important to the most important.`,
+  `{{Emotion~t~Memory|Conscience|Instinct~s:soul}}`,
+  `{{Will~t~Memory|Conscience|Instinct~s:soul}}`,
+  `{{Intellect~t~Memory|Conscience|Instinct~s:soul}}`);
+Q(`What are the corresponding functions within the government?`,
+  `{{Producers~t~Senators|Priests~s:gov}} (farmers, craftsmen, merchants, etc.).`,
+  `{{Auxiliaries~t~Senators|Priests~s:gov}} (warriors).`,
+  `{{Guardians~t~Senators|Priests~s:gov}} (philosopher-king).`);
+Q(`The ancient conflict between which two disciplines of thought that the Apology of Socrates reflects?`,
+  `The conflict between philosophy and {{rhetoric~t~mathematics|history|astronomy|theology}}.`);
+Q(`The discipline of philosophy affirms the substance/essence in reality. In contrast, what does the second discipline affirm?`,
+  `The {{appearance~t~essence|truth|reality|substance}}.`);
+Q(`Philosophy also pursues universal knowledge. What kind of knowledge does the second discipline pursue?`,
+  `{{Local~t~Universal|Absolute|Eternal|Scientific}} knowledge`);
+Q(`What are the two charges against Socrates?`,
+  `Teaching {{corruptive|corrupting|corrupt~t~pagan|political|Persian|mathematical}} doctrine.`,
+  `{{Impiety~t~Treason|Cowardice|Bribery|Murder}}`);
+Q(`What are the three groups of people that Socrates went to see if he could find someone wiser than he? List them in order.`,
+  `{{Politicians~t~Soldiers|Priests|Merchants~s:groups}}`,
+  `{{Poets~t~Soldiers|Priests|Merchants~s:groups}}`,
+  `{{Craftsmen~t~Soldiers|Priests|Merchants~s:groups}}`);
+Q(`Unlike the local gods of Athens, what kind of god is Socrates's Daimonia?`,
+  `It is a {{universal~t~local|tribal|national|household}} deity.`);
+
+sec('virgil', "Virgil and The Aeneid");
+Q(`What are the dates of Virgil's birth and death?`,
+  `Birth: {{70~y}} B.C.`,
+  `Death: {{19~y}} B.C.`);
+Q(`Name the two works that Virgil composed other than The Aeneid.`,
+  `The {{Bucolics|Eclogues~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}. The {{Georgics~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}.`);
+Q(`Who commissioned Virgil to compose The Aeneid?`,
+  `{{Caesar~n~Mark|Marcus|Pompey|Gaius}} {{Augustus~n~Antony|Tiberius|Cicero|Brutus}}`);
+Q(`What are the reasons for this commission?`,
+  `To stimulate {{patriotism~t~religion|commerce|literacy|trade}}.`,
+  `To {{solidify~t~overthrow|weaken|challenge|abolish}} the Roman rule;`,
+  `To justify the war against {{Carthage~n~Gaul|Persia|Macedon|Parthia}}.`);
+Q(`Name the two works after which The Aeneid was patterned in the order.`,
+  `The Aeneid Part I: The {{Odyssey~n~Theogony|Argonautica|Oresteia|Metamorphoses~s:homer}}.`,
+  `The Aeneid Part II: The {{Iliad~n~Theogony|Argonautica|Oresteia|Metamorphoses~s:homer}}.`);
+Q(`Compared to the individualistic hero in the Homeric epics, what kind of hero is Aeneas?`,
+  `The {{prototype~t~tragic|solitary|comic|rebel}} hero.`);
+Q(`Name three Roman values that this hero emulates.`,
+  `{{Founding of a city|Off-spring|Offspring|Founding a city~p~Personal glory|Love of wealth|Pursuit of fame|Individual freedom}}.`,
+  `Devotion to {{duty~t~glory|pleasure|wealth|beauty}}.`,
+  `Self-{{sacrifice~t~interest|promotion|indulgence|expression}}.`);
+Q(`What is the theme of The Aeneid?`,
+  `{{Destiny|Fate~t~Honor|Passion|Revenge|Glory}}.`);
+Q(`When we look at the above theme from the human perspective, what does it become?`,
+  `{{Mission~t~Exile|Rebellion|Adventure|Rivalry}}.`);
+Q(`What Christian theological concept does the above resemble?`,
+  `God's {{sovereignty~t~mercy|wrath|law|grace}} and human {{free~t~sinful|weak|moral|fallen}} {{will~t~nature|reason|desire|love}}.`);
+Q(`What are the two purposes that the gods gave Aeneas to accomplish?`,
+  `To found a city: {{Rome~n~Athens|Carthage|Troy|Sparta}}.`,
+  `To found a race: {{Latin|Roman~n~Greek|Punic|Etruscan|Egyptian}}.`);
+Q(`What detracted Aeneas from accomplishing the above, as seen in the episode of Dido and Aeneas?`,
+  `{{Love|Passion|Love/Passion~t~Pride|Fear|Greed|Anger}}.`);
+Q(`What important aspect of the Roman government does the above threaten to break?`,
+  `The Roman {{Law~t~Senate|Army|Religion|Treasury}}.`);
+Q(`What is the name of the wars that took place between the Romans and Carthage because of Dido's curse?`,
+  `The {{Punic~n~Trojan|Peloponnesian|Persian|Gallic}} Wars.`);
+Q(`As opposed to the value system of the Greeks that seek the individual good, what does the Roman value system seek?`,
+  `The {{collective~t~individual|private|personal|heroic}} good.`);
+Q(`What Christian concept does this value resemble the most? (Hint: Romans 12:4ff.)`,
+  `The {{Body~t~Shadow|Garden|Temple|Throne}} of Christ.`);
+
+sec('ovid', 'Ovid and The Metamorphoses');
+Q(`What are the dates of Ovid's birth and death?`,
+  `Birth: {{43~y}}B.C.`,
+  `Death: {{17~y}}A.D.`);
+Q(`What one word describes the time in which Ovid lived?`,
+  `The time of {{peace~t~war|chaos|plague|famine}}.`);
+Q(`Ovid was known as the poet of what?`,
+  `The poet of {{love~t~war|nature|empire|piety}}.`);
+Q(`Who is the major English writer that was heavily influenced by Ovid?`,
+  `{{Shakespeare~n~Dickens|Orwell|Austen|Wordsworth}}.`);
+Q(`What is the difference between the biblical metamorphosis (in Romans 12:2) and the Ovidian one?`,
+  `Bible: the {{outside~t~inside|name|past|origin}} stays the same, but the {{inside~t~outside|name|past|origin}} changes.`,
+  `Ovid: the {{inside~t~outside|name|past|origin}} stays the same, but the {{outside~t~inside|name|past|origin}} changes.`);
+Q(`Name six styles that Ovid uses in composing The Metamorphoses. (Please complete the below words.)`,
+  `{{Epic~t~Eulogistic|Encomiastic|Ecclesiastic~ph:E}}`,
+  `{{Lyric~t~Legal|Liturgical|Legendary~ph:L}}`,
+  `{{Dramatic~t~Dreamlike|Draconian|Druidic~ph:Dr}}`,
+  `{{Tragedy|Tradgedy~t~Theological|Topical|Tedious~ph:T}}`,
+  `{{Bucolic~t~Biographical|Baroque|Burlesque~ph:B}}`,
+  `{{Didactic~t~Diplomatic|Diaristic|Dialectic~ph:Di}}`);
+Q(`What is the main difference between the Ovidian and the Genesis account of creation?`,
+  `Ovid: the {{eternal~t~temporary|spiritual|unstable|created}} existence of matter.`,
+  `Bible: the creation ex {{nihilo|nihil~t~materia|chaos|caelo|Deo}}.`);
+Q(`What doctrine of the soul did Pythagoras preach?`,
+  `{{Immutability and transmigration|Transmigration|Immutability~p~Resurrection|Annihilation|Predestination|Atonement}} of the soul.`);
+Q(`Name the four characteristics of the Ovidian "nature."`,
+  `{{Cyclical~t~Static|Peaceful|Rational~g:nat1}}`,
+  `{{Violent~t~Static|Peaceful|Rational~g:nat1}}`,
+  `Non-{{tragic~t~divine|material|eternal~g:nat2}}`,
+  `Non-{{moral~t~divine|material|eternal~g:nat2}}`);
+Q(`In the Apollo and Daphne episode, love/passion (as symbolized in Cupid) overcomes what one aspect of the human attributes (that is symbolized in Apollo)?`,
+  `{{Rationality|Reason~t~Strength|Beauty|Honor|Courage}}.`);
+Q(`How does the episode of Iphis and Ianthe depict gender identity?`,
+  `Gender identity is hyper-{{natural~t~sexual|masculine|physical|rational}} (i.e., it resides not in the body but in the substance).`);
+Q(`What kind of contemporary mythology is reflected in the episode of Pygmalion?`,
+  `{{Cyborg~t~Zombie|Vampire|Superhero|Werewolf}}.`);
+
+sec('augustine', 'Augustine');
+Q(`What are the dates of Augustine's birth and death?`,
+  `Birth: {{345|354~y~354|335|365|375}} A.D.`,
+  `Death: {{430~y}} A.D.`);
+Q(`What was the condition of the Roman Empire during Augustine's time?`,
+  `{{Waning~t~Thriving|Expanding|Stable|Flourishing}}.`);
+Q(`What did Augustine study and teach?`,
+  `{{Rhetoric~t~Medicine|Mathematics|Astronomy|Architecture}}.`);
+Q(`What kind of doctrine did Manichaeism teach?`,
+  `A {{dualistic~t~monistic|pantheistic|polytheistic|atheistic}} worldview.`,
+  `{{Extreme asceticism|Asceticism~p~Absolute hedonism|Ritual sacrifice|Moral relativism|Blind obedience}}.`);
+Q(`What is the name of the heresy, against which Augustine fought, that taught that humans are born sinless?`,
+  `{{Pelagianism~n~Arianism|Gnosticism|Docetism|Montanism}}.`);
+Q(`In contrast, Augustine taught that humans are born what?`,
+  `Humans are born both {{sinful~t~innocent|sinless|neutral|blameless~g:born}} and {{guilty~t~innocent|sinless|neutral|blameless~g:born}}.`);
+Q(`What is the name of the other heresy (which proclaimed that the sacraments administered by a clergy living in sin were ineffective) against which Augustine fought?`,
+  `{{Donatism~n~Arianism|Gnosticism|Docetism|Pelagianism}}.`);
+Q(`What is the name of Augustine's eschatological view (i.e., a form of millennialism) expressed in The City of God?`,
+  `{{Amillennialism~n~Premillennialism|Postmillennialism|Dispensationalism|Preterism}}.`);
+Q(`In terms of a literary work, Augustine's Confessions is regarded as the first what?`,
+  `It is the first {{autobiography|memoir~t~novel|epic|sermon|biography}}.`);
+Q(`What is the nature of the original sin as revealed in Augustine's "pear tree" incident?`,
+  `Sinning for the sake of sinning or {{autotelic~t~venial|mortal|hereditary|ritual}} sin.`);
+Q(`What is the difference between Eve's and Adam's sin?`,
+  `Eve's sin was caused by {{lust~t~pride|fear|greed|envy~g:eve}} and {{deception~t~pride|fear|greed|envy~g:eve}}, but Adam's sin had {{no~t~one|some|clear|every}} cause.`);
+Q(`Name the three "God substitutes" in which Augustine indulged.`,
+  `{{In love with love|Being in love with love|Love~p~Wealth|Wine|Warfare~g:subs}}`,
+  `{{Knowledge~t~Wealth|Wine|Warfare~g:subs}}`,
+  `{{Plays|Theater|Theatre|Drama~t~Wealth|Wine|Warfare~g:subs}}`);
+Q(`What is the name of the ancient Greek philosopher that influenced Augustine even after his conversion?`,
+  `{{Plato~n~Aristotle|Epicurus|Zeno|Diogenes}}.`);
+Q(`What was the condition of Augustine's soul just before his conversion?`,
+  `His soul was in {{anguish~t~peace|joy|ecstasy|contentment}}.`);
+Q(`What was the direct instrument of Augustine's conversion?`,
+  `The {{Scriptures|Scripture|Bible|The Bible~t~dream|vision|miracle|sermon}}.`);
+Q(`What was the indirect instrument of Augustine's conversion?`,
+  `The voice of {{a child|child~t~an angel|his mother|God|a priest}} saying, "Take and {{read~t~eat|pray|follow|obey}}."`);
+
+sec('dante', 'Dante and The Divine Comedy');
+Q(`What are the dates of Dante's birth and death?`,
+  `Birth: {{1265~y}} A.D.`,
+  `Death: {{1321~y}} A.D.`);
+Q(`The Divine Comedy can be said to be the most complete expression of what in the medieval era?`,
+  `Theological, {{political~t~economic|artistic|military|musical~g:dante}}, philosophical, and {{scientific~t~economic|artistic|military|musical~g:dante}} thought.`);
+Q(`Give the two reasons The Divine Comedy is called "comedy."`,
+  `It has a {{happy~t~tragic|sad|bitter|violent}} ending.`,
+  `It uses a variety of {{stylistic conventions|styles~p~dramatic characters|political parties|Latin meters|geographic regions}}.`);
+Q(`What is the key number in understanding The Divine Comedy?`,
+  `{{3|three~y~2|7|12|40}}`);
+Q(`What is the principle of symbolic retribution?`,
+  `The punishment {{corresponds|conforms|is equal~t~contributes|submits|yields|belongs}} to the crime on a {{symbolic~t~literal|legal|historical|natural}} level.`);
+Q(`Virgil is the figure of what in The Inferno?`,
+  `He is the figure of {{reason~t~faith|love|grace|revelation}}.`);
+Q(`What is the name of the group of people found in the Limbo (a place in hell without suffering)?`,
+  `They are called {{virtuous~t~wicked|hidden|forgotten|cursed}} {{pagans~t~heretics|tyrants|clerics|kings}}.`);
+Q(`Dante's love for Beatrice Portinari shows what kind of dichotomy in medieval thought?`,
+  `The {{mind~t~heart|will|faith|spirit~g:dich}}/{{body~t~heart|will|faith|spirit~g:dich}} dichotomy.`);
+Q(`Dante defines lust as desire without what?`,
+  `Desire without {{reason~t~love|faith|shame|hope}}.`);
+Q(`What did the Epicureans deny?`,
+  `The Epicureans denied {{immortality~t~purity|freedom|dignity|existence}} of the soul.`);
+Q(`What is the name of this doctrine?`,
+  `{{Annihilationism~n~Universalism|Pantheism|Fatalism|Reincarnation}}.`);
+Q(`What did they consider as the highest good?`,
+  `They considered the highest good is {{temporal~t~spiritual|eternal|intellectual|moral}} pleasure.`);
+Q(`What is the name of this doctrine?`,
+  `{{Hedonism~n~Stoicism|Asceticism|Skepticism|Cynicism}}.`);
+Q(`What is the worst crime/sin in medieval theology?`,
+  `{{Betrayal~t~Murder|Lust|Pride|Greed}}.`);
+Q(`Which principle of logic does the above violate?`,
+  `It violates the law of {{non-contradiction|noncontradiction|non contradiction|contradiction~t~excluded middle|identity|sufficient reason|causality}}.`);
+Q(`In The Inferno, Satan is trapped in his own evil. What kind of logical paradox does this represent?`,
+  `{{Self-referential|Self referential|Selfreferential~t~Temporal|Moral|Infinite|Visual}} paradox.`);
+Q(`In what two ways does medieval theology deny the doctrine of total depravity?`,
+  `The {{human will|will~t~human flesh|human heart|human body~s:dep}} is not corrupt.`,
+  `The {{human reason|reason~t~human flesh|human heart|human body~s:dep}} is good.`);
+
+sec('gita', 'The Bhagavad-Gita');
+Q(`What is the approximate date of Bhagavad-Gita?`,
+  `{{1st|1|first~y~3rd|5th|8th|10th}} C. BC.`);
+Q(`What is the meaning of "Bhagavad-Gita"?`,
+  `The {{Song~t~Book|Path|Prayer|Law}} of the {{Lord~t~Gods|Soul|Warrior|Universe}} .`);
+Q(`Name the persons that were influenced by the Gita. [Just the last name.]`,
+  `Henry David {{Thoreau~n~Whitman|Hawthorne|Melville|Alcott}}`,
+  `Ralph Waldo {{Emerson~n~Thoreau|Whitman|Hawthorne|Alcott}}`,
+  `Herman {{Hesse~n~Mann|Kafka|Goethe|Brecht}}`,
+  `Aldous {{Huxley~n~Orwell|Waugh|Lawrence|Hemingway}}`,
+  `Albert {{Schweitzer~n~Camus|Speer|Hubbard|Bandura}}`,
+  `Mahatma {{Gandhi~n~Nehru|Patel|Jinnah|Tilak}}`,
+  `George {{Harrison~n~Lennon|Orwell|Eliot|Starr}}`);
+Q(`What is "Karma"?`,
+  `The principle of {{reincarnation|rebirth~t~creation|salvation|grace|forgiveness}} .`);
+Q(`What is "Atman"?`,
+  `The {{individual|personal~t~universal|cosmic|collective|divine}} {{self|soul~t~deity|body|law|spirit}}.`);
+Q(`What is "Brahman"?`,
+  `The {{immortal~t~mortal|personal|individual|hidden}} {{spirit~t~matter|law|energy|body}} underlying the entire universe.`);
+Q(`What is "Dharma"?`,
+  `The {{Social~t~Personal|Cosmic|Divine|Moral}} {{Duty~t~Contract|Habit|Release|Reward}}.`);
+Q(`What is "Yoga"?`,
+  `A {{discipline~t~philosophy|deity|scripture|caste}}`);
+Q(`Name the theistic view that both Hinduism and Buddhism hold.`,
+  `{{Pantheistic~t~Polytheistic|Deistic|Atheistic|Dualistic}} {{Monism~t~Dualism|Polytheism|Theism|Atheism}}.`);
+Q(`What does Buddhism offer that Hinduism does not?`,
+  `A way out of {{Karma~t~sin|caste|poverty|war}}.`);
+Q(`What kind of political effects does Hinduism produce in Hindu society?`,
+  `It preserves the {{Hindu social hierarchy|social hierarchy|caste system|hierarchy~p~Hindu temples|Hindu scriptures|Hindu festivals|Hindu monasteries}}.`,
+  `It prevents societal {{transformation|change~t~unity|poverty|violence|education}}.`);
+Q(`Name the three reasons Krishna gives to Arjuna for not grieving over killing his enemies/relatives.`,
+  `The {{eternal~t~temporary|physical|divine|cyclical}} existence of being.`,
+  `The {{reincarnation|rebirth~t~karma|salvation|judgment|sacrifice}}.`,
+  `{{Temporality~t~Intensity|Purity|Depth|Fragility}} of feelings.`);
+Q(`What metaphor does Gita use to describe karma?`,
+  `Changing of {{clothes|garments~t~seasons|skin|masks|names}}.`);
+Q(`What does Yoga accomplish?`,
+  `It helps shed {{craving~t~weight|wealth|hunger|grief}}.`);
+Q(`Name the three terms/concepts that show terminological similarities between Hinduism and Christianity.`,
+  `The {{Lord~t~Savior|Shepherd|Trinity|Messiah}}.`,
+  `The {{Dharma~n~Karma|Moksha|Atman|Brahman}}/the Law.`,
+  `{{Sin|Craving|Craving and the sin|The sin~t~Grace|Faith|Virtue|Karma}}/the flesh.`);
+Q(`According to George Peters, which Christian message do the Hindus respond to the best?`,
+  `The message of {{forgiveness~t~judgment|wealth|power|prophecy}} and peace.`);
+
+sec('koran', 'The Koran and Islam');
+Q(`What is the meaning of "Koran"?`,
+  `{{Recitation~t~Book|Law|Wisdom|Path}}`);
+Q(`Give the dates of Muhammad's birth and death.`,
+  `Birth: {{570~y}} A.D.`,
+  `Death: {{632~y}} A.D.`);
+Q(`What is the nature of the Koran's revelation? What is the theological (Latin) term that describes it?`,
+  `The {{exact~t~inspired|symbolic|approximate|paraphrased}} word of God.`,
+  `{{Ipsissima|Ipissima|Ipsissima vox~t~Sola|Vox|Ex|Logos}} {{verba~t~scriptura|cathedra|Dei|vox}}.`);
+Q(`What kind of relationship does the Koran have with all the previous revelations (by Moses, by David, and by Jesus)?`,
+  `It {{supersedes|supercedes|abrogates|replaces~t~repeats|translates|ignores|summarizes}} them.`);
+Q(`Who mediated the transmission of the Koran to Muhammad?`,
+  `The {{Angel|Archangel~t~Prophet|Jinn|Saint|Spirit}} {{Gabriel~n~Michael|Raphael|Uriel|Azrael}}.`);
+Q(`We read the Bible as a historical narrative. In contrast, the Muslims read the Koran as what?`,
+  `The {{eschatological~t~historical|legal|poetic|mythical}} guidance and admonition.`);
+Q(`Name the seven characteristics of Allah mentioned in class.`,
+  `Transcendent {{Creator~t~Father|Savior|Spirit|Redeemer}}`,
+  `{{One~t~Triune|Incarnate~g:allah}}`,
+  `{{Merciful~t~Triune|Incarnate~g:allah}}`,
+  `{{Holy~t~Triune|Incarnate~g:allah}}`,
+  `{{Omnipotent~t~Triune|Incarnate~g:allah}}`,
+  `{{Omniscient~t~Triune|Incarnate~g:allah}}`,
+  `{{Judge~t~Triune|Incarnate~g:allah}}`);
+Q(`Name the two ways in which the Koran defines "sin."`,
+  `{{Injustice~t~Ignorance|Laziness|Poverty|Silence~g:sin}}`,
+  `{{Moral~t~Physical|Natural|Social~g:sin}} corruption.`);
+Q(`What kind of forgiveness does the Koran offer?`,
+  `{{Conditional~t~Unconditional|Immediate|Sacramental|Automatic}} forgiveness.`);
+Q(`According to the Koran, what gives the absolute assurance of salvation to the Muslims?`,
+  `{{Martyrdom~t~Baptism|Pilgrimage|Fasting|Almsgiving}}`);
+Q(`What is the name the Koran uses to refer to the Jews and the Christians?`,
+  `People of the {{Book~t~Cross|Church|Prophets|Covenant}}.`);
+Q(`What three biblical doctrines does the Koran deny?`,
+  `The {{deity~t~humanity|miracles|prophethood|birth}} of Christ.`,
+  `{{Trinity~t~Creation|Angels|Resurrection|Judgment}}`,
+  `Eternal {{security~t~punishment|judgment|torment|decree}} of the believers.`);
+Q(`What is the emphasis of the Koran?`,
+  `{{Prophetic Tradition|Prophetic|Prophecy~p~Legal tradition|Historical narrative|Sacred ritual|Moral philosophy}} or the last days.`);
+Q(`What is the Koran's view of women compared to men?`,
+  `{{Inferior~t~Equal|Superior|Identical|Similar}} to men.`);
+
+// ---- parsing, option building and grading (shared by the page and the node checks) ----
+function parseBank(bank) {
+  let bid = 0;
+  const questions = [], blanks = [];
+  bank.forEach((q, qi) => {
+    const Qo = { id: qi + 1, sec: q.sec, prompt: q.prompt, lines: [], blanks: [] };
+    q.lines.forEach(line => {
+      const segs = [];
+      let last = 0, m;
+      const re = /\{\{(.+?)\}\}/g;
+      while ((m = re.exec(line))) {
+        if (m.index > last) segs.push({ t: 'text', v: line.slice(last, m.index) });
+        const parts = m[1].split('~');
+        const b = {
+          id: ++bid, q: Qo.id, n: Qo.blanks.length + 1,
+          answers: parts[0].split('|').map(s => s.trim()).filter(Boolean),
+          kind: (parts[1] || 't').trim(),
+          dis: (parts[2] || '').split('|').map(s => s.trim()).filter(Boolean),
+          group: null, gtype: null, ph: ''
+        };
+        const extra = (parts[3] || '').trim();
+        if (extra.startsWith('g:')) { b.group = extra.slice(2); b.gtype = 'g'; }
+        else if (extra.startsWith('s:')) { b.group = extra.slice(2); b.gtype = 's'; }
+        else if (extra.startsWith('ph:')) b.ph = extra.slice(3);
+        Qo.blanks.push(b); blanks.push(b);
+        segs.push({ t: 'blank', b });
+        last = m.index + m[0].length;
+      }
+      if (last < line.length) segs.push({ t: 'text', v: line.slice(last) });
+      Qo.lines.push(segs);
+    });
+    questions.push(Qo);
+  });
+  return { questions, blanks };
+}
+
+function mulberry32(a) {
+  return function () {
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    let t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(arr, rng) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(rng() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; }
+  return a;
+}
+
+function norm(s) {
+  s = String(s == null ? '' : s).toLowerCase().replace(/[‘’]/g, "'");
+  s = s.replace(/\b(\d+)(st|nd|rd|th)\b/g, '$1');
+  s = s.replace(/\bb\.\s?c\.?|\ba\.\s?d\.?/g, ' ');
+  s = s.replace(/[-\/]/g, ' ');
+  s = s.replace(/[^a-z0-9: ]/g, '');
+  s = s.replace(/\b(bc|ad)\b/g, ' ');
+  s = s.replace(/\s+/g, ' ').trim();
+  s = s.replace(/^(the|a|an) /, '');
+  return s;
+}
+const keyOf = s => norm(s).replace(/ /g, '');
+
+function lev(a, b) {
+  const m = a.length, n = b.length;
+  if (!m) return n; if (!n) return m;
+  let prev = new Array(n + 1), cur = new Array(n + 1);
+  for (let j = 0; j <= n; j++) prev[j] = j;
+  for (let i = 1; i <= m; i++) {
+    cur[0] = i;
+    for (let j = 1; j <= n; j++) {
+      cur[j] = Math.min(prev[j] + 1, cur[j - 1] + 1, prev[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+    }
+    [prev, cur] = [cur, prev];
+  }
+  return prev[n];
+}
+
+function matches(b, resp, fuzzy) {
+  const r = keyOf(resp);
+  if (!r) return false;
+  for (const ans of b.answers) {
+    const a = keyOf(ans);
+    if (r === a) return true;
+    if (fuzzy && !/\d/.test(a) && a.length >= 6) {
+      const tol = a.length >= 10 ? 2 : 1;
+      if (Math.abs(r.length - a.length) <= tol && lev(r, a) <= tol) return true;
+    }
+  }
+  return false;
+}
+
+// grade one question: returns { blankId: true/false }
+function gradeQuestion(q, responses, fuzzyArg) {
+  const res = {}, groups = {};
+  const fuzzyFor = b => (typeof fuzzyArg === 'function' ? fuzzyArg(b) : !!fuzzyArg);
+  q.blanks.forEach(b => {
+    if (b.group && b.gtype === 'g') (groups[b.group] = groups[b.group] || []).push(b);
+    else res[b.id] = matches(b, responses[b.id], fuzzyFor(b));
+  });
+  Object.values(groups).forEach(members => {
+    const used = new Set();
+    members.forEach(b => {
+      const r = responses[b.id];
+      const order = [b].concat(members.filter(m => m !== b));
+      let hit = null;
+      for (const m of order) { if (!used.has(m.id) && matches(m, r, fuzzyFor(b))) { hit = m; break; } }
+      if (hit) { used.add(hit.id); res[b.id] = true; } else res[b.id] = false;
+    });
+  });
+  return res;
+}
+
+function autoNumbers(n, rng) {
+  const out = new Set();
+  const mags = n < 30 ? [1, 2, 3, 4, 5, 6] : [1, 2, 3, 4, 5, 6, 8, 10, 12, 15, 20, 25, 30];
+  let guard = 0;
+  while (out.size < 3 && guard++ < 200) {
+    const m = mags[Math.floor(rng() * mags.length)];
+    const v = n + (rng() < 0.5 ? -m : m);
+    if (v > 0 && v !== n) out.add(String(v));
+  }
+  return Array.from(out);
+}
+
+// option lists for multiple-choice blanks, deterministic for a seed
+function buildOptions(parsed, seed) {
+  const opts = {}, groupCache = {};
+  parsed.questions.forEach(q => {
+    q.blanks.forEach(b => {
+      const rng = mulberry32(seed * 131 + b.id * 7919);
+      if (b.group) {
+        const gk = q.id + ':' + b.group;
+        if (!groupCache[gk]) {
+          const members = q.blanks.filter(x => x.group === b.group);
+          const answers = members.map(m => m.answers[0]);
+          const seen = new Set(members.flatMap(m => m.answers.map(keyOf)));
+          const pool = [];
+          members.forEach(m => m.dis.forEach(d => { if (!seen.has(keyOf(d))) { seen.add(keyOf(d)); pool.push(d); } }));
+          const extra = shuffled(pool, rng).slice(0, 3);
+          groupCache[gk] = shuffled(answers.concat(extra), rng);
+        }
+        opts[b.id] = groupCache[gk];
+        return;
+      }
+      let dis = b.dis.slice();
+      if (b.kind === 'y' && dis.length < 3) {
+        const n = parseInt(b.answers[0], 10);
+        if (!isNaN(n)) dis = autoNumbers(n, rng);
+      }
+      const chosen = shuffled(dis, rng).slice(0, 3);
+      opts[b.id] = shuffled([b.answers[0]].concat(chosen), rng);
+    });
+  });
+  return opts;
+}
+
+const EXAMS = [
+  { n: 1, name: 'Multiple choice', blurb: 'Every blank is a multiple-choice question. Start here to get the answers in front of your eyes.', typed: () => false },
+  { n: 2, name: 'Years and names', blurb: 'Years, dates, numbers and proper names are typed in. Everything else stays multiple choice.', typed: k => k === 'y' || k === 'n' },
+  { n: 3, name: 'Names, years and terms', blurb: 'Single-word terms join the typed answers. Only the longer phrases are still multiple choice.', typed: k => k !== 'p' },
+  { n: 4, name: 'Fill in with a word bank', blurb: 'Every blank is typed. Each section gives you a bank of answers (with a few decoys) to pull from.', typed: () => true, bank: true },
+  { n: 5, name: 'Fill in, no help', blurb: 'Every blank is typed from memory, in the order of your study guide. Small typos are forgiven.', typed: () => true },
+  { n: 6, name: 'Final exam', blurb: 'Every blank typed, questions shuffled, and spelling must be exact. This is as hard as it gets.', typed: () => true, shuffle: true, strict: true }
+];
+
+// ---- app ----
+(function () {
+  const parsed = parseBank(BANK);
+  const QS = parsed.questions, BLANKS = parsed.blanks;
+  const QBY = {}; QS.forEach(q => QBY[q.id] = q);
+  const SECS = [];
+  QS.forEach(q => { if (!SECS.find(s => s.id === q.sec.id)) SECS.push(q.sec); });
+  const root = document.getElementById('app');
+  const KEY = 'wl1-exam-ladder-v1';
+
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const ico = {
+    flag: '<svg class="i" viewBox="0 0 24 24"><path d="M5 21V4"/><path d="M5 4h11l-2 4 2 4H5"/></svg>',
+    clock: '<svg class="i" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+    left: '<svg class="i" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>',
+    right: '<svg class="i" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg>',
+    grid: '<svg class="i" viewBox="0 0 24 24"><rect x="4" y="4" width="6" height="6"/><rect x="14" y="4" width="6" height="6"/><rect x="4" y="14" width="6" height="6"/><rect x="14" y="14" width="6" height="6"/></svg>',
+    back: '<svg class="i" viewBox="0 0 24 24"><path d="M19 12H5"/><path d="M11 18l-6-6 6-6"/></svg>'
+  };
+
+  // ---------- storage ----------
+  let store = { attempts: {}, best: {}, tries: {} };
+  try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.attempts) store = Object.assign(store, s); } catch (e) {}
+  let saveT = null;
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(store)); } catch (e) {} }
+  function saveSoon() { clearTimeout(saveT); saveT = setTimeout(save, 400); }
+
+  // ---------- helpers ----------
+  const isTyped = (ex, b) => ex.typed(b.kind);
+  const optCache = {};
+  function optionsFor(n, att) {
+    const k = n + ':' + att.seed;
+    if (!optCache[k]) optCache[k] = buildOptions(parsed, att.seed);
+    return optCache[k];
+  }
+  function fmtTime(s) {
+    s = Math.max(0, Math.floor(s));
+    const h = Math.floor(s / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+    return (h ? h + ':' + String(m).padStart(2, '0') : m) + ':' + String(sec).padStart(2, '0');
+  }
+  function newAttempt(n) {
+    const seed = 1 + Math.floor(Math.random() * 1e9);
+    const ex = EXAMS[n - 1];
+    let order = QS.map(q => q.id);
+    if (ex.shuffle) order = shuffled(order, mulberry32(seed));
+    return { seed, order, answers: {}, flags: {}, idx: 0, elapsed: 0, status: 'in', ovr: {} };
+  }
+  function qStatus(q, att) {
+    const have = q.blanks.filter(b => (att.answers[b.id] || '').trim() !== '').length;
+    return have === 0 ? '' : have === q.blanks.length ? 'done' : 'part';
+  }
+  function gradeAll(n, att) {
+    const ex = EXAMS[n - 1];
+    const per = {}, perQ = {}, perSec = {};
+    let correct = 0;
+    SECS.forEach(s => perSec[s.id] = { c: 0, t: 0 });
+    QS.forEach(q => {
+      const r = gradeQuestion(q, att.answers, b => isTyped(ex, b) && !ex.strict);
+      let ok = 0;
+      q.blanks.forEach(b => {
+        const v = !!r[b.id] || !!att.ovr[b.id];
+        per[b.id] = v; if (v) ok++;
+        perSec[q.sec.id].t++; if (v) perSec[q.sec.id].c++;
+      });
+      correct += ok;
+      perQ[q.id] = ok === q.blanks.length ? 'ok' : ok === 0 ? 'bad' : 'part';
+    });
+    return { per, perQ, perSec, correct, total: BLANKS.length, pct: Math.round(correct / BLANKS.length * 100) };
+  }
+
+  // ---------- routing ----------
+  let route = { screen: 'home' };
+  let timerId = null, navOpen = false, filter = 'all', lastBlank = null;
+
+  function parseHash() {
+    const m = /^#exam-([1-6])$/.exec(location.hash);
+    if (!m) return { screen: 'home' };
+    const n = +m[1], att = store.attempts[n];
+    return { screen: 'exam', n, mode: att && att.status === 'done' ? 'results' : 'intro' };
+  }
+  function go() { route = parseHash(); navOpen = false; filter = 'all'; render(); window.scrollTo(0, 0); }
+  window.addEventListener('hashchange', go);
+
+  // ---------- views ----------
+  function autosize(el) { el.style.width = Math.min(34, Math.max(12, el.value.length * 1.05 + 3)) + 'ch'; }
+  function sizeAll() { root.querySelectorAll('input.blank').forEach(autosize); }
+  function render() {
+    stopTimer();
+    if (route.screen === 'home') root.innerHTML = viewHome();
+    else if (route.mode === 'intro') root.innerHTML = viewIntro(route.n);
+    else if (route.mode === 'take') { root.innerHTML = viewTake(route.n); startTimer(route.n); }
+    else root.innerHTML = viewResults(route.n);
+    sizeAll();
+  }
+
+  function counts(ex) {
+    const typed = BLANKS.filter(b => isTyped(ex, b)).length;
+    return { typed, mc: BLANKS.length - typed };
+  }
+
+  function viewHome() {
+    const rungs = EXAMS.map(ex => {
+      const att = store.attempts[ex.n], c = counts(ex);
+      const pctTyped = Math.round(c.typed / BLANKS.length * 100);
+      let status = '<span class="status">Not started</span>', label = 'Start exam';
+      if (att && att.status === 'in') {
+        const done = QS.filter(q => qStatus(q, att) === 'done').length;
+        status = `<span class="status"><b>In progress</b> · ${done} of ${QS.length} answered</span>`; label = 'Resume';
+      } else if (att && att.status === 'done') {
+        const best = store.best[ex.n];
+        status = `<span class="status">Best <b>${best}%</b> · ${store.tries[ex.n] || 1} attempt${(store.tries[ex.n] || 1) > 1 ? 's' : ''}</span>`; label = 'Review';
+      }
+      return `<li class="rung">
+        <div class="num"><small>Exam</small>${ex.n}</div>
+        <div>
+          <h2>${esc(ex.name)}</h2>
+          <p>${esc(ex.blurb)}</p>
+          <div class="mix" aria-label="${c.typed} typed blanks and ${c.mc} multiple choice">
+            <div class="mixbar"><i style="width:${pctTyped}%"></i></div>
+            <span class="key">${c.typed} typed</span><span class="key mc">${c.mc} multiple choice</span>
+          </div>
+        </div>
+        <div class="act">${status}<a class="btn ${att && att.status === 'done' ? '' : 'primary'}" href="#exam-${ex.n}">${label}</a></div>
+      </li>`;
+    }).join('');
+    return `<div class="wrap">
+      <header class="hero">
+        <div class="kicker">World Literature I · Final exam practice</div>
+        <h1>Six exams, one study guide</h1>
+        <p>Every exam asks the same ${QS.length} questions from your study guide, with the blanks exactly where they are on the page. Exam 1 is all multiple choice. Each exam after it takes more of the help away, until you are typing every answer from memory.</p>
+        <div class="facts"><div><b>${QS.length}</b><span>questions</span></div><div><b>${BLANKS.length}</b><span>blanks to fill</span></div><div><b>${SECS.length}</b><span>sections</span></div></div>
+      </header>
+      <ol class="ladder">${rungs}</ol>
+      <p class="foot-note">Progress and scores are saved in this browser only. Typed answers ignore capital letters, "the", punctuation and "B.C.", and exams 1 to 5 forgive a one-letter typo in longer words. Exam 6 does not.</p>
+    </div>`;
+  }
+
+  function topbar(left, right) {
+    return `<div class="topbar"><div class="in"><a class="btn quiet small" href="#home" aria-label="All exams">${ico.back}<span>All exams</span></a><div class="title">${left}</div>${right}</div></div>`;
+  }
+
+  function viewIntro(n) {
+    const ex = EXAMS[n - 1], att = store.attempts[n], c = counts(ex);
+    const rules = [
+      ex.typed({ kind: 'y' }) ? 'Years, names and other typed blanks are fill-in boxes. Capital letters and punctuation do not matter.' : 'Every blank is multiple choice. Pick one option for each blank.',
+      c.mc && c.typed ? `${c.mc} blanks stay multiple choice. The other ${c.typed} are typed.` : '',
+      ex.bank ? 'Each section has a word bank. Click a word to drop it into the blank you last used.' : '',
+      ex.shuffle ? 'Questions appear in a random order, and there are no section hints.' : 'Questions follow the order of your study guide.',
+      ex.strict ? 'Spelling must be exact. Capitals, articles and punctuation are still ignored.' : 'A one-letter typo in a longer word still counts as correct.',
+      'Some blanks accept either order (for example "sinful and guilty"). Type them in whichever order you like.',
+      'There is no time limit. Flag questions to come back to them, then submit when you are done.'
+    ].filter(Boolean).map(r => `<li>${esc(r)}</li>`).join('');
+    let btns;
+    if (att && att.status === 'in') btns = `<button class="btn primary" data-act="resume">Resume exam</button><button class="btn" data-act="restart">Start over</button>`;
+    else btns = `<button class="btn primary" data-act="start">Begin exam</button>`;
+    return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)}</span>`, '')}
+      <section class="intro"><div class="kicker">Exam ${n} of ${EXAMS.length}</div><h1>${esc(ex.name)}</h1><p class="lead">${esc(ex.blurb)}</p>
+        <div class="spec"><div><b>${QS.length}</b><span>questions</span></div><div><b>${c.typed}</b><span>typed blanks</span></div><div><b>${c.mc}</b><span>multiple choice blanks</span></div><div><b>None</b><span>time limit</span></div></div>
+        <ul class="rules">${rules}</ul><div class="btnrow">${btns}</div></section></div>`;
+  }
+
+  // question body (taking)
+  function lineHtml(segs, q, att, ex, opts, review, gr) {
+    return segs.map(s => {
+      if (s.t === 'text') return esc(s.v);
+      const b = s.b, val = att.answers[b.id] || '';
+      if (review) return reviewBlank(b, val, gr);
+      if (isTyped(ex, b)) return `<input class="blank" type="text" id="b${b.id}" data-b="${b.id}" value="${esc(val)}" placeholder="${esc(b.ph ? b.ph + '…' : '')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(q.blanks.length > 1 ? 'Blank ' + b.n : 'Answer')}">`;
+      const num = q.blanks.length > 1 ? `<span class="bn">${b.n}</span>` : '';
+      return `<span class="slot ${val ? 'filled' : ''}" data-slot="${b.id}">${num}<span class="sv">${val ? esc(val) : '&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;'}</span></span>`;
+    }).join('');
+  }
+
+  function viewTake(n) {
+    const ex = EXAMS[n - 1], att = store.attempts[n];
+    const q = QBY[att.order[att.idx]], opts = optionsFor(n, att);
+    const total = QS.length;
+    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
+    const mcBlanks = q.blanks.filter(b => !isTyped(ex, b));
+    const lines = q.lines.map(segs => {
+      const html = lineHtml(segs, q, att, ex, opts, false);
+      return `<p>${html}</p>`;
+    }).join('');
+    const choices = mcBlanks.map(b => {
+      const L = opts[b.id], val = att.answers[b.id];
+      const items = L.map((t, i) => `<label class="opt"><input type="radio" name="r${b.id}" data-b="${b.id}" data-t="${esc(t)}" ${val === t ? 'checked' : ''}><span class="letter">${String.fromCharCode(65 + i)}</span><span class="txt">${esc(t)}</span></label>`).join('');
+      return `<fieldset><legend>${q.blanks.length > 1 ? 'Blank ' + b.n : 'Choose one'}</legend><div class="optgrid">${items}</div></fieldset>`;
+    }).join('');
+    const bank = ex.bank ? bankHtml(n, att, q) : '';
+    const posLabel = att.idx + 1;
+    const last = att.idx === total - 1;
+    return `<div class="wrap">
+      ${topbar(`Exam ${n} <span>· ${esc(ex.name)}</span>`, `<span class="timer">${ico.clock}<span id="timer">${fmtTime(att.elapsed)}</span></span><button class="btn quiet small only-narrow" data-act="toggleSide" aria-label="Question list">${ico.grid}</button><button class="btn primary small" data-act="submit">Submit</button>`)}
+      <div class="exam">
+        <main>
+          ${bank}
+          <article class="qcard">
+            <div class="qhead"><span class="qn">Question ${posLabel}</span><span class="sec">${esc(q.sec.title)}</span>
+              <button class="flagbtn" data-act="flag" aria-pressed="${att.flags[q.id] ? 'true' : 'false'}">${ico.flag}<span>${att.flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
+              <span class="pts">${q.blanks.length} pt${q.blanks.length > 1 ? 's' : ''}</span></div>
+            <div class="qbody"><h2 class="prompt">${esc(q.prompt)}</h2><div class="lines">${lines}</div></div>
+            ${choices ? `<div class="choices">${choices}</div>` : '<div style="height:18px"></div>'}
+            <div class="qfoot"><button class="btn" data-act="prev" ${att.idx === 0 ? 'disabled' : ''}>${ico.left}Previous</button>
+              ${last ? `<button class="btn primary" data-act="submit">Review and submit</button>` : `<button class="btn primary" data-act="next">Next${ico.right}</button>`}</div>
+          </article>
+        </main>
+        <aside class="side ${navOpen ? 'open' : ''}" id="side" aria-label="Question list">${navHtml(n, att)}</aside>
+      </div>
+      ${route.modal ? modalHtml(n, att) : ''}
+    </div>`;
+  }
+
+  function navHtml(n, att) {
+    const ex = EXAMS[n - 1];
+    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
+    let body = '';
+    const btn = (qid, pos) => {
+      const q = QBY[qid], st = qStatus(q, att);
+      return `<button class="nb ${st} ${pos === att.idx ? 'cur' : ''} ${att.flags[qid] ? 'flag' : ''}" data-go="${pos}" aria-label="Question ${pos + 1}${st === 'done' ? ', answered' : st === 'part' ? ', partly answered' : ''}${att.flags[qid] ? ', flagged' : ''}">${pos + 1}</button>`;
+    };
+    if (ex.shuffle) {
+      body = `<div class="ngrid" style="margin-top:12px">${att.order.map((qid, pos) => btn(qid, pos)).join('')}</div>`;
+    } else {
+      SECS.forEach(s => {
+        const items = att.order.map((qid, pos) => ({ qid, pos })).filter(x => QBY[x.qid].sec.id === s.id);
+        body += `<div class="nsec">${esc(s.title)}</div><div class="ngrid">${items.map(x => btn(x.qid, x.pos)).join('')}</div>`;
+      });
+    }
+    return `<h3>Questions</h3><div class="prog"><span id="progtxt">${answered} of ${QS.length} answered</span><div class="bar"><i id="progbar" style="width:${answered / QS.length * 100}%"></i></div></div>${body}
+      <div class="legend"><span><i class="d"></i>Answered</span><span><i class="p"></i>Partly</span><span><i></i>Empty</span><span><i class="f"></i>Flagged</span></div>`;
+  }
+
+  function bankHtml(n, att, q) {
+    const sid = q.sec.id;
+    const blanks = BLANKS.filter(b => QBY[b.q].sec.id === sid);
+    const seen = new Set(), words = [];
+    blanks.forEach(b => { const k = keyOf(b.answers[0]); if (!seen.has(k)) { seen.add(k); words.push(b.answers[0]); } });
+    const rng = mulberry32(att.seed + sid.length * 17);
+    const pool = [];
+    blanks.forEach(b => b.dis.forEach(d => { const k = keyOf(d); if (!seen.has(k)) { seen.add(k); pool.push(d); } }));
+    shuffled(pool, rng).slice(0, 6).forEach(d => words.push(d));
+    words.sort((a, b) => a.localeCompare(b, undefined, { numeric: true, sensitivity: 'base' }));
+    const used = new Set(blanks.map(b => keyOf(att.answers[b.id] || '')));
+    return `<details class="bank" open><summary>Word bank <small>${esc(q.sec.title)} · ${words.length} words, a few are decoys</small></summary>
+      <div class="chips">${words.map(w => `<button class="chip ${used.has(keyOf(w)) ? 'used' : ''}" data-chip="${esc(w)}">${esc(w)}</button>`).join('')}</div></details>`;
+  }
+
+  function modalHtml(n, att) {
+    const empty = QS.filter(q => qStatus(q, att) !== 'done').length;
+    const flagged = Object.keys(att.flags).filter(k => att.flags[k]).length;
+    const bits = [];
+    if (empty) bits.push(`${empty} question${empty > 1 ? 's are' : ' is'} not fully answered`);
+    if (flagged) bits.push(`${flagged} flagged`);
+    return `<div class="scrim" data-act="closeModal"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="mt"><h2 id="mt">Submit Exam ${n}?</h2>
+      <p>${bits.length ? bits.join(', ') + '. ' : 'Every question has an answer. '}You can retake the exam as many times as you like.</p>
+      <div class="btnrow"><button class="btn primary" data-act="confirmSubmit">Submit exam</button><button class="btn" data-act="closeModal">Keep working</button></div></div></div>`;
+  }
+
+  // ---------- results ----------
+  function noteFor(b) {
+    if (b.answers[0] === '345' && b.answers.includes('354')) return 'Your answer key says 345. Historians date his birth to 354, so both are accepted here.';
+    return '';
+  }
+  function reviewBlank(b, val, gr) {
+    const ok = gr.per[b.id];
+    const alts = b.answers.slice(1).filter(a => keyOf(a) !== keyOf(b.answers[0]) && a.length < 40);
+    const keyTxt = esc(b.answers[0]) + (alts.length ? ` <em>also: ${esc(alts.slice(0, 3).join(', '))}</em>` : '');
+    if (ok) {
+      const own = gr.ovr[b.id];
+      return `<span class="rb ok"><span class="u">${val ? esc(val) : esc(b.answers[0])}</span>${own ? `<button class="ovr" data-ovr="${b.id}" title="Undo">Marked correct · undo</button>` : ''}</span>`;
+    }
+    return `<span class="rb no"><span class="u ${val ? '' : 'none'}">${val ? esc(val) : 'no answer'}</span><span class="k">${keyTxt}</span>${val ? `<button class="ovr" data-ovr="${b.id}">Count as correct</button>` : ''}</span>`;
+  }
+
+  function viewResults(n) {
+    const ex = EXAMS[n - 1], att = store.attempts[n];
+    const g = gradeAll(n, att);
+    store.best[n] = Math.max(store.best[n] || 0, g.pct); saveSoon();
+    const grade = g.pct >= 90 ? 'Excellent' : g.pct >= 75 ? 'Solid' : g.pct >= 60 ? 'Getting there' : 'Keep studying';
+    const ringc = g.pct >= 75 ? 'var(--good)' : g.pct >= 60 ? 'var(--warn)' : 'var(--bad)';
+    const next = n < EXAMS.length ? `<a class="btn ${g.pct >= 80 ? 'primary' : ''}" href="#exam-${n + 1}">Next: Exam ${n + 1}${ico.right}</a>` : '';
+    const secs = SECS.map(s => {
+      const r = g.perSec[s.id], p = Math.round(r.c / r.t * 100);
+      return `<div class="secrow"><span>${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="v">${r.c}/${r.t}</span></div>`;
+    }).join('');
+    const list = att.order.map((qid, pos) => {
+      const q = QBY[qid], st = g.perQ[qid];
+      if (filter === 'missed' && st === 'ok') return '';
+      if (filter === 'flagged' && !att.flags[qid]) return '';
+      const lines = q.lines.map(segs => `<p>${lineHtml(segs, q, att, ex, null, true, { per: g.per, ovr: att.ovr })}</p>`).join('');
+      const notes = q.blanks.map(noteFor).filter(Boolean);
+      const okc = q.blanks.filter(b => g.per[b.id]).length;
+      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${q.blanks.length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
+        <h3 class="prompt">${esc(q.prompt)}</h3><div class="lines">${lines}</div>${notes.map(t => `<p class="rnote">${esc(t)}</p>`).join('')}</article>`;
+    }).join('');
+    const nothing = !list.trim() ? '<div class="empty">Nothing to show here. Nice work.</div>' : '';
+    const seg = (k, l) => `<button data-filter="${k}" aria-pressed="${filter === k}">${l}</button>`;
+    return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)} · results</span>`, '')}
+      <section class="score" style="--pct:${g.pct};--ringc:${ringc}"><div class="ring"><div>${g.pct}%</div></div>
+        <div><h1>${grade}</h1><div class="sub">${g.correct} of ${g.total} blanks correct · ${fmtTime(att.elapsed)} on the clock</div>
+          <div class="btnrow"><button class="btn primary" data-act="retake">Retake this exam</button>${next}<a class="btn" href="#home">All exams</a></div></div></section>
+      <div class="secrows">${secs}</div>
+      <div class="filters"><h2>Review</h2><div class="seg">${seg('all', 'All')}${seg('missed', 'Missed')}${seg('flagged', 'Flagged')}</div></div>
+      <div class="rv-list">${list}${nothing}</div></div>`;
+  }
+
+  // ---------- timer ----------
+  function startTimer(n) {
+    const att = store.attempts[n];
+    timerId = setInterval(() => {
+      att.elapsed++;
+      const t = document.getElementById('timer'); if (t) t.textContent = fmtTime(att.elapsed);
+      if (att.elapsed % 5 === 0) save();
+    }, 1000);
+  }
+  function stopTimer() { if (timerId) { clearInterval(timerId); timerId = null; save(); } }
+
+  // ---------- interactions ----------
+  function refreshProgress(n, att) {
+    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
+    const pt = document.getElementById('progtxt'); if (pt) pt.textContent = answered + ' of ' + QS.length + ' answered';
+    const pb = document.getElementById('progbar'); if (pb) pb.style.width = (answered / QS.length * 100) + '%';
+    document.querySelectorAll('.nb').forEach(el => {
+      const pos = +el.dataset.go, q = QBY[att.order[pos]], st = qStatus(q, att);
+      el.classList.toggle('done', st === 'done'); el.classList.toggle('part', st === 'part');
+    });
+    document.querySelectorAll('.chip').forEach(ch => {
+      const k = keyOf(ch.dataset.chip);
+      ch.classList.toggle('used', Object.values(att.answers).some(v => keyOf(v) === k));
+    });
+  }
+  function setAnswer(n, att, id, val) {
+    att.answers[id] = val; saveSoon(); refreshProgress(n, att);
+  }
+  function goTo(n, idx) {
+    const att = store.attempts[n];
+    att.idx = Math.max(0, Math.min(QS.length - 1, idx)); navOpen = false; save(); render();
+    window.scrollTo(0, 0);
+    const first = root.querySelector('input.blank'); if (first) first.focus({ preventScroll: true });
+  }
+
+  root.addEventListener('input', e => {
+    const el = e.target;
+    if (el.classList.contains('blank')) autosize(el), setAnswer(route.n, store.attempts[route.n], +el.dataset.b, el.value);
+  });
+  root.addEventListener('change', e => {
+    const el = e.target;
+    if (el.matches('input[type=radio]')) {
+      const id = +el.dataset.b;
+      setAnswer(route.n, store.attempts[route.n], id, el.dataset.t);
+      const slot = root.querySelector(`[data-slot="${id}"]`);
+      if (slot) { slot.classList.add('filled'); slot.querySelector('.sv').textContent = el.dataset.t; }
+    }
+  });
+  root.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('blank')) lastBlank = e.target; });
+  root.addEventListener('keydown', e => {
+    if (route.screen !== 'exam' || route.mode !== 'take') return;
+    const el = e.target;
+    if (el.classList && el.classList.contains('blank') && e.key === 'Enter') {
+      e.preventDefault();
+      const all = Array.from(root.querySelectorAll('input.blank')), i = all.indexOf(el);
+      if (i < all.length - 1) all[i + 1].focus();
+      else { const att = store.attempts[route.n]; if (att.idx < QS.length - 1) goTo(route.n, att.idx + 1); }
+      return;
+    }
+    if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal) {
+      const att = store.attempts[route.n];
+      if (e.key === 'ArrowRight' && !(el.type === 'radio')) goTo(route.n, att.idx + 1);
+      else if (e.key === 'ArrowLeft' && !(el.type === 'radio')) goTo(route.n, att.idx - 1);
+    }
+  });
+
+  root.addEventListener('click', e => {
+    const t = e.target.closest('[data-act],[data-go],[data-chip],[data-ovr],[data-filter]');
+    if (!t) return;
+    if (t.classList.contains('scrim') && e.target !== t) return;
+    const n = route.n, att = store.attempts[n];
+    if (t.dataset.go != null) { goTo(n, +t.dataset.go); return; }
+    if (t.dataset.filter) { filter = t.dataset.filter; render(); return; }
+    if (t.dataset.ovr) { const id = +t.dataset.ovr; att.ovr[id] = !att.ovr[id]; if (!att.ovr[id]) delete att.ovr[id]; const y = window.scrollY; save(); render(); window.scrollTo(0, y); return; }
+    if (t.dataset.chip) {
+      let target = lastBlank && document.body.contains(lastBlank) ? lastBlank : null;
+      if (!target) target = Array.from(root.querySelectorAll('input.blank')).find(i => !i.value) || root.querySelector('input.blank');
+      if (target) { target.value = t.dataset.chip; autosize(target); setAnswer(n, att, +target.dataset.b, t.dataset.chip); target.focus(); }
+      return;
+    }
+    switch (t.dataset.act) {
+      case 'start': store.attempts[n] = newAttempt(n); store.tries[n] = (store.tries[n] || 0) + 1; save(); route.mode = 'take'; render(); { const f = root.querySelector('input.blank'); if (f) f.focus(); } break;
+      case 'resume': route.mode = 'take'; render(); break;
+      case 'restart': store.attempts[n] = newAttempt(n); store.tries[n] = (store.tries[n] || 0) + 1; save(); route.mode = 'take'; render(); break;
+      case 'retake': store.attempts[n] = newAttempt(n); store.tries[n] = (store.tries[n] || 0) + 1; save(); route.mode = 'take'; window.scrollTo(0, 0); render(); break;
+      case 'prev': goTo(n, att.idx - 1); break;
+      case 'next': goTo(n, att.idx + 1); break;
+      case 'flag': { const q = QBY[att.order[att.idx]]; att.flags[q.id] = !att.flags[q.id]; if (!att.flags[q.id]) delete att.flags[q.id]; save(); const b = root.querySelector('.flagbtn'); b.setAttribute('aria-pressed', !!att.flags[q.id]); b.querySelector('span').textContent = att.flags[q.id] ? 'Flagged' : 'Flag'; document.getElementById('side').innerHTML = navHtml(n, att); break; }
+      case 'toggleSide': navOpen = !navOpen; document.getElementById('side').classList.toggle('open', navOpen); break;
+      case 'submit': route.modal = true; render(); break;
+      case 'closeModal': route.modal = false; render(); break;
+      case 'confirmSubmit': route.modal = false; att.status = 'done'; save(); route.mode = 'results'; render(); window.scrollTo(0, 0); break;
+    }
+  });
+
+  go();
+})();
+
+</script>
