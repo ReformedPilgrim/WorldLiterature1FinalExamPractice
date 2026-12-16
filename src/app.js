@@ -390,19 +390,33 @@
     }
   });
   root.addEventListener('focusin', e => { if (e.target.classList && e.target.classList.contains('blank')) lastBlank = e.target; });
+  function advance() {
+    const nb = root.querySelector('[data-act=next]') || root.querySelector('.qfoot [data-act=submit]');
+    if (nb) nb.click();
+  }
   root.addEventListener('keydown', e => {
     if (route.screen !== 'exam' || route.mode !== 'take') return;
     const el = e.target;
-    if (el.classList && el.classList.contains('blank') && e.key === 'Enter') {
+    const onBtn = el.tagName === 'BUTTON' || el.tagName === 'A' || el.tagName === 'SUMMARY';
+    if (e.key === 'Enter' && !onBtn && !route.modal) {
       e.preventDefault();
-      const all = Array.from(root.querySelectorAll('input.blank')), i = all.indexOf(el);
-      if (i < all.length - 1) all[i + 1].focus();
-      else { const nb = root.querySelector('[data-act=next]'); if (nb) nb.click(); }
+      if (route.checkpoint) { const c = root.querySelector('[data-act=cpContinue]'); if (c) c.click(); return; }
+      const n = route.n, att = store.attempts[n], ex = EXAMS[n - 1], q = QBY[att.order[att.idx]];
+      const open = qBl(ex, q).filter(b => (att.answers[b.id] || '').trim() === '');
+      const isBlank = el.classList && el.classList.contains('blank');
+      const here = isBlank ? +el.dataset.b : null;
+      const others = open.filter(b => b.id !== here);
+      if (others.length) {
+        const nextTyped = others.map(b => document.getElementById('b' + b.id)).find(Boolean);
+        if (nextTyped) nextTyped.focus();
+        return;
+      }
+      if (!open.length) advance();
       return;
     }
-    if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal) {
+    if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal && !route.checkpoint) {
       const att = store.attempts[route.n];
-      if (e.key === 'ArrowRight' && !(el.type === 'radio')) { const nb = root.querySelector('[data-act=next]'); if (nb) nb.click(); }
+      if (e.key === 'ArrowRight' && !(el.type === 'radio')) advance();
       else if (e.key === 'ArrowLeft' && !(el.type === 'radio')) goTo(route.n, att.idx - 1);
     }
   });
