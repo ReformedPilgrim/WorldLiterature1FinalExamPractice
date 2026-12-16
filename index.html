@@ -987,6 +987,7 @@ const EXAMS = [
     stopTimer();
     if (route.screen === 'home') root.innerHTML = viewHome();
     else if (route.mode === 'intro') root.innerHTML = viewIntro(route.n);
+    else if (route.mode === 'take' && route.checkpoint) root.innerHTML = viewCheckpoint(route.n);
     else if (route.mode === 'take') { root.innerHTML = viewTake(route.n); startTimer(route.n); }
     else root.innerHTML = viewResults(route.n);
     sizeAll();
@@ -1174,6 +1175,40 @@ const EXAMS = [
     return `<span class="rb no"><span class="u ${val ? '' : 'none'}">${val ? esc(val) : 'no answer'}</span><span class="k">${keyTxt}</span>${val ? `<button class="ovr" data-ovr="${b.id}">Count as correct</button>` : ''}</span>`;
   }
 
+  function reviewItems(att, g, ex, qids) {
+    return qids.map(qid => {
+      const pos = att.order.indexOf(qid);
+      const q = QBY[qid], st = g.perQ[qid];
+      if (filter === 'missed' && st === 'ok') return '';
+      if (filter === 'flagged' && !att.flags[qid]) return '';
+      const lines = q.lines.map(segs => `<p>${lineHtml(segs, q, att, ex, null, true, { per: g.per, ovr: att.ovr })}</p>`).join('');
+      const notes = qBl(ex, q).map(noteFor).filter(Boolean);
+      const okc = qBl(ex, q).filter(b => g.per[b.id]).length;
+      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${qBl(ex, q).length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
+        <h3 class="prompt">${esc(q.prompt)}</h3><div class="lines">${lines}</div>${notes.map(t => `<p class="rnote">${esc(t)}</p>`).join('')}</article>`;
+    }).join('');
+  }
+
+  function viewCheckpoint(n) {
+    const ex = EXAMS[n - 1], att = store.attempts[n], sid = route.checkpoint;
+    const sec = SECS.find(s => s.id === sid);
+    const g = gradeAll(n, att), r = g.perSec[sid];
+    const pct = Math.round(r.c / r.t * 100);
+    const ringc = pct >= 75 ? 'var(--good)' : pct >= 60 ? 'var(--warn)' : 'var(--bad)';
+    const qids = att.order.filter(id => QBY[id].sec.id === sid);
+    const first = att.order.indexOf(qids[0]);
+    const nextSec = att.order[route.afterIdx] ? QBY[att.order[route.afterIdx]].sec.title : '';
+    const list = reviewItems(att, g, ex, qids);
+    const seg = (k, l) => `<button data-filter="${k}" aria-pressed="${filter === k}">${l}</button>`;
+    return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)} · section check</span>`, `<button class="btn primary small" data-act="cpContinue">Continue</button>`)}
+      <section class="score" style="--pct:${pct};--ringc:${ringc}"><div class="ring"><div>${pct}%</div></div>
+        <div><div class="kicker">Section complete</div><h1>${esc(sec.title)}</h1><div class="sub">${r.c} of ${r.t} blanks correct in this section. Your exam is not finished: nothing is submitted until the end.</div>
+          <div class="btnrow"><button class="btn primary" data-act="cpContinue">${nextSec ? 'Continue to ' + esc(nextSec) : 'Continue'}${ico.right}</button><button class="btn" data-act="cpBack">Go back and change answers</button></div></div></section>
+      <div class="filters"><h2>Your answers</h2><div class="seg">${seg('all', 'All')}${seg('missed', 'Missed')}</div></div>
+      <div class="rv-list">${list}${list.trim() ? '' : '<div class="empty">Nothing missed in this section.</div>'}</div>
+      <div class="btnrow" style="margin-top:20px"><button class="btn primary" data-act="cpContinue">${nextSec ? 'Continue to ' + esc(nextSec) : 'Continue'}${ico.right}</button></div></div>`;
+  }
+
   function viewResults(n) {
     const ex = EXAMS[n - 1], att = store.attempts[n];
     const g = gradeAll(n, att);
@@ -1185,16 +1220,7 @@ const EXAMS = [
       const r = g.perSec[s.id], p = Math.round(r.c / r.t * 100);
       return `<div class="secrow"><span>${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="v">${r.c}/${r.t}</span></div>`;
     }).join('');
-    const list = att.order.map((qid, pos) => {
-      const q = QBY[qid], st = g.perQ[qid];
-      if (filter === 'missed' && st === 'ok') return '';
-      if (filter === 'flagged' && !att.flags[qid]) return '';
-      const lines = q.lines.map(segs => `<p>${lineHtml(segs, q, att, ex, null, true, { per: g.per, ovr: att.ovr })}</p>`).join('');
-      const notes = qBl(ex, q).map(noteFor).filter(Boolean);
-      const okc = qBl(ex, q).filter(b => g.per[b.id]).length;
-      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${qBl(ex, q).length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
-        <h3 class="prompt">${esc(q.prompt)}</h3><div class="lines">${lines}</div>${notes.map(t => `<p class="rnote">${esc(t)}</p>`).join('')}</article>`;
-    }).join('');
+    const list = reviewItems(att, g, ex, att.order);
     const nothing = !list.trim() ? '<div class="empty">Nothing to show here. Nice work.</div>' : '';
     const seg = (k, l) => `<button data-filter="${k}" aria-pressed="${filter === k}">${l}</button>`;
     return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)} · results</span>`, '')}
@@ -1263,12 +1289,12 @@ const EXAMS = [
       e.preventDefault();
       const all = Array.from(root.querySelectorAll('input.blank')), i = all.indexOf(el);
       if (i < all.length - 1) all[i + 1].focus();
-      else { const att = store.attempts[route.n]; if (att.idx < att.order.length - 1) goTo(route.n, att.idx + 1); }
+      else { const nb = root.querySelector('[data-act=next]'); if (nb) nb.click(); }
       return;
     }
     if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal) {
       const att = store.attempts[route.n];
-      if (e.key === 'ArrowRight' && !(el.type === 'radio')) goTo(route.n, att.idx + 1);
+      if (e.key === 'ArrowRight' && !(el.type === 'radio')) { const nb = root.querySelector('[data-act=next]'); if (nb) nb.click(); }
       else if (e.key === 'ArrowLeft' && !(el.type === 'radio')) goTo(route.n, att.idx - 1);
     }
   });
@@ -1293,7 +1319,14 @@ const EXAMS = [
       case 'restart': store.attempts[n] = newAttempt(n); store.tries[n] = (store.tries[n] || 0) + 1; save(); route.mode = 'take'; render(); break;
       case 'retake': store.attempts[n] = newAttempt(n); store.tries[n] = (store.tries[n] || 0) + 1; save(); route.mode = 'take'; window.scrollTo(0, 0); render(); break;
       case 'prev': goTo(n, att.idx - 1); break;
-      case 'next': goTo(n, att.idx + 1); break;
+      case 'next': {
+        const ex = EXAMS[n - 1], cur = QBY[att.order[att.idx]], nxt = QBY[att.order[att.idx + 1]];
+        if (!ex.shuffle && nxt && nxt.sec.id !== cur.sec.id) { route.checkpoint = cur.sec.id; route.afterIdx = att.idx + 1; filter = 'all'; save(); render(); window.scrollTo(0, 0); }
+        else goTo(n, att.idx + 1);
+        break;
+      }
+      case 'cpContinue': { const i = route.afterIdx; route.checkpoint = null; filter = 'all'; goTo(n, i); break; }
+      case 'cpBack': { const sid = route.checkpoint; route.checkpoint = null; filter = 'all'; goTo(n, att.order.findIndex(id => QBY[id].sec.id === sid)); break; }
       case 'flag': { const q = QBY[att.order[att.idx]]; att.flags[q.id] = !att.flags[q.id]; if (!att.flags[q.id]) delete att.flags[q.id]; save(); const b = root.querySelector('.flagbtn'); b.setAttribute('aria-pressed', !!att.flags[q.id]); b.querySelector('span').textContent = att.flags[q.id] ? 'Flagged' : 'Flag'; document.getElementById('side').innerHTML = navHtml(n, att); break; }
       case 'toggleSide': navOpen = !navOpen; document.getElementById('side').classList.toggle('open', navOpen); break;
       case 'submit': route.modal = true; render(); break;
