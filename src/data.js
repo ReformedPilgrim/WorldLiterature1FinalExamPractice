@@ -1,6 +1,6 @@
 // Question bank for World Literature I final exam.
 // Blank syntax: {{answer|alt|alt ~ kind ~ distractor|distractor ~ extra}}
-//   kind: y = year/number, n = proper name, t = single term, p = phrase
+//   kind: d = date/year/century, y = other number, n = proper name, t = single term, p = phrase
 //   extra: g:id (unordered group, shared options) | s:id (ordered, shared options) | ph:X (placeholder hint)
 const BANK = [];
 let _sec = null;
@@ -38,7 +38,7 @@ Q(`Give one Scriptural support for each of the three biblical approaches to the 
 
 sec('homer', "Homer and The Iliad");
 Q(`What is the approximate date of the writing of Homer's The Iliad? (Insert a number.)`,
-  `{{8~y}}th century B.C.`);
+  `{{8~d}}th century B.C.`);
 Q(`What one thing is certain about Homer?`,
   `That {{nothing~t~his blindness|his birthplace|his name|his authorship}} is certain.`);
 Q(`Who is Heinrich Schliemann?`,
@@ -74,7 +74,7 @@ Q(`Why is this?`,
 
 sec('aeschylus', 'Aeschylus and The Eumenides');
 Q(`What are the dates of Aeschylus's birth and death?`,
-  `{{524~y}}?-{{456~y}}B.C.`);
+  `{{524~d}}?-{{456~d}}B.C.`);
 Q(`Aeschylus was called the father of what?`,
   `{{Tragedy~t~Comedy|Epic|History|Democracy|Lyric}}`);
 Q(`What innovation did Aeschylus introduce to the performance of drama?`,
@@ -84,7 +84,7 @@ Q(`What did Cleisthenes do in 510 B.C.?`,
 Q(`Name one of the two battles that Aeschylus fought against the Persians.`,
   `The Battle of {{Marathon|Salamis~n~Salamis|Thermopylae|Actium|Cannae}}.`);
 Q(`In what festival of what century did the Greek tragedy originate?`,
-  `The {{Dionysian|Dionysia|City Dionysia|Dionysus~n~Panathenaic|Olympic|Eleusinian|Pythian}} festival of {{6~y}}th century B.C.`);
+  `The {{Dionysian|Dionysia|City Dionysia|Dionysus~n~Panathenaic|Olympic|Eleusinian|Pythian}} festival of {{6~d}}th century B.C.`);
 Q(`Name the two gods that represent the tension in life (which tragedy attempted to resolve).`,
   `{{Apollo~n~Zeus|Athena|Hermes|Ares~g:gods}} and {{Dionysus|Dionysos|Bacchus~n~Zeus|Athena|Hermes|Ares~g:gods}}.`);
 Q(`Which of the two above represented individuality, rationality, culture, and masculinity?`,
@@ -106,8 +106,8 @@ Q(`Democracy replaces aristocratic/individual justice with what kind of justice?
 
 sec('tragedians', 'Euripides, Sophocles and Medea');
 Q(`What are the dates of Euripides's birth and death?`,
-  `Birth: {{480~y}} B.C.`,
-  `Death: {{406~y}} B.C.`);
+  `Birth: {{480~d}} B.C.`,
+  `Death: {{406~d}} B.C.`);
 Q(`What innovation did Sophocles introduce to drama?`,
   `He introduced the {{third~t~second|fourth|fifth|sixth}} actor to the play.`);
 Q(`What innovation did Euripides introduce to drama?`,
@@ -140,7 +140,7 @@ Q(`1 Timothy 2:15 says that women/wives are delivered from what when they raise 
 
 sec('plato', 'Plato and Socrates');
 Q(`What are the dates of Plato's birth and death?`,
-  `{{429~y}}-{{347~y}}B.C.`);
+  `{{429~d}}-{{347~d}}B.C.`);
 Q(`What is the name of the school that Plato founded after he returned to Athens? (1)`,
   `The {{Academy~n~Lyceum|Stoa|Garden|Museum}}.`);
 Q(`What is the name that Plato uses to describe the world that is more real than the (phenomenal) reality?`,
@@ -179,8 +179,8 @@ Q(`Unlike the local gods of Athens, what kind of god is Socrates's Daimonia?`,
 
 sec('virgil', "Virgil and The Aeneid");
 Q(`What are the dates of Virgil's birth and death?`,
-  `Birth: {{70~y}} B.C.`,
-  `Death: {{19~y}} B.C.`);
+  `Birth: {{70~d}} B.C.`,
+  `Death: {{19~d}} B.C.`);
 Q(`Name the two works that Virgil composed other than The Aeneid.`,
   `The {{Bucolics|Eclogues~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}. The {{Georgics~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}.`);
 Q(`Who commissioned Virgil to compose The Aeneid?`,
@@ -220,8 +220,8 @@ Q(`What Christian concept does this value resemble the most? (Hint: Romans 12:4f
 
 sec('ovid', 'Ovid and The Metamorphoses');
 Q(`What are the dates of Ovid's birth and death?`,
-  `Birth: {{43~y}}B.C.`,
-  `Death: {{17~y}}A.D.`);
+  `Birth: {{43~d}}B.C.`,
+  `Death: {{17~d}}A.D.`);
 Q(`What one word describes the time in which Ovid lived?`,
   `The time of {{peace~t~war|chaos|plague|famine}}.`);
 Q(`Ovid was known as the poet of what?`,
@@ -257,8 +257,8 @@ Q(`What kind of contemporary mythology is reflected in the episode of Pygmalion?
 
 sec('augustine', 'Augustine');
 Q(`What are the dates of Augustine's birth and death?`,
-  `Birth: {{345|354~y~354|335|365|375}} A.D.`,
-  `Death: {{430~y}} A.D.`);
+  `Birth: {{345|354~d~354|335|365|375}} A.D.`,
+  `Death: {{430~d}} A.D.`);
 Q(`What was the condition of the Roman Empire during Augustine's time?`,
   `{{Waning~t~Thriving|Expanding|Stable|Flourishing}}.`);
 Q(`What did Augustine study and teach?`,
@@ -295,8 +295,8 @@ Q(`What was the indirect instrument of Augustine's conversion?`,
 
 sec('dante', 'Dante and The Divine Comedy');
 Q(`What are the dates of Dante's birth and death?`,
-  `Birth: {{1265~y}} A.D.`,
-  `Death: {{1321~y}} A.D.`);
+  `Birth: {{1265~d}} A.D.`,
+  `Death: {{1321~d}} A.D.`);
 Q(`The Divine Comedy can be said to be the most complete expression of what in the medieval era?`,
   `Theological, {{political~t~economic|artistic|military|musical~g:dante}}, philosophical, and {{scientific~t~economic|artistic|military|musical~g:dante}} thought.`);
 Q(`Give the two reasons The Divine Comedy is called "comedy."`,
@@ -334,7 +334,7 @@ Q(`In what two ways does medieval theology deny the doctrine of total depravity?
 
 sec('gita', 'The Bhagavad-Gita');
 Q(`What is the approximate date of Bhagavad-Gita?`,
-  `{{1st|1|first~y~3rd|5th|8th|10th}} C. BC.`);
+  `{{1st|1|first~d~3rd|5th|8th|10th}} C. BC.`);
 Q(`What is the meaning of "Bhagavad-Gita"?`,
   `The {{Song~t~Book|Path|Prayer|Law}} of the {{Lord~t~Gods|Soul|Warrior|Universe}} .`);
 Q(`Name the persons that were influenced by the Gita. [Just the last name.]`,
@@ -381,8 +381,8 @@ sec('koran', 'The Koran and Islam');
 Q(`What is the meaning of "Koran"?`,
   `{{Recitation~t~Book|Law|Wisdom|Path}}`);
 Q(`Give the dates of Muhammad's birth and death.`,
-  `Birth: {{570~y}} A.D.`,
-  `Death: {{632~y}} A.D.`);
+  `Birth: {{570~d}} A.D.`,
+  `Death: {{632~d}} A.D.`);
 Q(`What is the nature of the Koran's revelation? What is the theological (Latin) term that describes it?`,
   `The {{exact~t~inspired|symbolic|approximate|paraphrased}} word of God.`,
   `{{Ipsissima|Ipissima|Ipsissima vox~t~Sola|Vox|Ex|Logos}} {{verba~t~scriptura|cathedra|Dei|vox}}.`);
@@ -417,3 +417,41 @@ Q(`What is the emphasis of the Koran?`,
   `{{Prophetic Tradition|Prophetic|Prophecy~p~Legal tradition|Historical narrative|Sacred ritual|Moral philosophy}} or the last days.`);
 Q(`What is the Koran's view of women compared to men?`,
   `{{Inferior~t~Equal|Superior|Identical|Similar}} to men.`);
+
+sec('confucius', 'Confucius');
+Q(`What are the dates of Confucius's birth and death?`,
+  `Birth: {{551~d}} B.C.`,
+  `Death: {{479~d}} B.C.`);
+Q(`Name the three characteristics of the waning days of the Chou Dynasty in which Confucius lived.`,
+  `Lack of {{central~t~federal|military|foreign|religious}} government.`,
+  `Degenerated {{feudalism~t~monarchy|democracy|tribalism|imperialism}}.`,
+  `{{Moral~t~Physical|Economic|Military|Cultural}} decay.`);
+Q(`What kind of official position did Confucius hold in the state of Lou?`,
+  `A minister of {{crime~t~war|finance|rites|agriculture}}.`);
+Q(`What one phrase best describes the Confucianism?`,
+  `A {{secular~t~religious|mystical|military|divine}} {{social~t~personal|political|natural|spiritual}} philosophy.`);
+Q(`With what two religious belief systems did Confucianism co-exist?`,
+  `{{Taoism|Daoism~n~Islam|Hinduism|Zoroastrianism|Judaism~g:cf}} and/or {{Buddhism~n~Islam|Hinduism|Zoroastrianism|Judaism~g:cf}}`);
+Q(`Confucianism seeks the unity of what two things?`,
+  `The {{social~t~moral|political|religious|legal}} norm and the {{natural~t~rational|ritual|political|legal}} behavior.`);
+Q(`The Confucianists' respect for tradition manifests in their preference for order over disorder. Name two other ways.`,
+  `{{Conservatism~t~Liberalism|Radicalism|Skepticism|Mysticism}}`,
+  `{{Ritual~t~Military|Commercial|Medical|Sacrificial}} observances.`);
+Q(`What are the four stages of the development of virtue?`,
+  `It is a {{learned~t~inherited|divine|random|forced}} pattern.`,
+  `It becomes {{spontaneous~t~forced|optional|mandatory|hesitant}}.`,
+  `It becomes one's {{desire~t~burden|fear|shame|sorrow}}.`,
+  `It becomes one's {{delight~t~burden|fear|shame|sorrow}}.`);
+Q(`What is the "Way" (Tao) in the state? What is it in learning?`,
+  `State: {{Order~t~War|Wealth|Freedom|Rebellion}}.`,
+  `Learning: {{Unifying~t~Divine|Hidden|Secret|Final}} principle.`);
+Q(`What are the four desires that the four disciples of Confucius had? Which one did Confucius endorse?`,
+  `{{Military~t~Economic|Political|Artistic|Religious}} might.`,
+  `{{Population~t~Wealth|Territorial|Moral|Cultural}} increase.`,
+  `{{Ceremonial~t~Military|Artistic|Scholarly|Political}} performance.`,
+  `{{Enjoyment~t~Fear|Denial|Renunciation|Pursuit}} of life.`,
+  `Confucius prefers #{{4|four~y~1|2|3|5}} above.`);
+Q(`Whereas Confucianism's "Golden Rule" promotes benevolence, what does the "Golden Rule" of the Bible promote?`,
+  `{{Love~t~Knowledge|Service|Worship|Wisdom}} of God and the neighbor.`);
+Q(`Why is the above (i.e. the answer to 36) so difficult (and exclusive only to the Christians as evidenced in the parable of the narrow and the broad gate)?`,
+  `Because it is only possible through the power of the {{Holy~t~Living|Eternal|Mighty|Ancient}} {{Spirit|Ghost~t~Scripture|Church|Word|Father}}.`);

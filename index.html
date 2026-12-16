@@ -208,6 +208,8 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
   .side.open { display: block; }
 }
 
+strong.given { font-weight: 700; }
+
 /* ---------- modal ---------- */
 .scrim { position: fixed; inset: 0; z-index: 40; background: rgba(8, 14, 20, .55); display: grid; place-items: center; padding: 16px; }
 .modal { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 24px; max-width: 440px; width: 100%; }
@@ -265,7 +267,7 @@ legend { font-size: 13px; font-weight: 700; letter-spacing: .06em; text-transfor
 <script>
 // Question bank for World Literature I final exam.
 // Blank syntax: {{answer|alt|alt ~ kind ~ distractor|distractor ~ extra}}
-//   kind: y = year/number, n = proper name, t = single term, p = phrase
+//   kind: d = date/year/century, y = other number, n = proper name, t = single term, p = phrase
 //   extra: g:id (unordered group, shared options) | s:id (ordered, shared options) | ph:X (placeholder hint)
 const BANK = [];
 let _sec = null;
@@ -303,7 +305,7 @@ Q(`Give one Scriptural support for each of the three biblical approaches to the 
 
 sec('homer', "Homer and The Iliad");
 Q(`What is the approximate date of the writing of Homer's The Iliad? (Insert a number.)`,
-  `{{8~y}}th century B.C.`);
+  `{{8~d}}th century B.C.`);
 Q(`What one thing is certain about Homer?`,
   `That {{nothing~t~his blindness|his birthplace|his name|his authorship}} is certain.`);
 Q(`Who is Heinrich Schliemann?`,
@@ -339,7 +341,7 @@ Q(`Why is this?`,
 
 sec('aeschylus', 'Aeschylus and The Eumenides');
 Q(`What are the dates of Aeschylus's birth and death?`,
-  `{{524~y}}?-{{456~y}}B.C.`);
+  `{{524~d}}?-{{456~d}}B.C.`);
 Q(`Aeschylus was called the father of what?`,
   `{{Tragedy~t~Comedy|Epic|History|Democracy|Lyric}}`);
 Q(`What innovation did Aeschylus introduce to the performance of drama?`,
@@ -349,7 +351,7 @@ Q(`What did Cleisthenes do in 510 B.C.?`,
 Q(`Name one of the two battles that Aeschylus fought against the Persians.`,
   `The Battle of {{Marathon|Salamis~n~Salamis|Thermopylae|Actium|Cannae}}.`);
 Q(`In what festival of what century did the Greek tragedy originate?`,
-  `The {{Dionysian|Dionysia|City Dionysia|Dionysus~n~Panathenaic|Olympic|Eleusinian|Pythian}} festival of {{6~y}}th century B.C.`);
+  `The {{Dionysian|Dionysia|City Dionysia|Dionysus~n~Panathenaic|Olympic|Eleusinian|Pythian}} festival of {{6~d}}th century B.C.`);
 Q(`Name the two gods that represent the tension in life (which tragedy attempted to resolve).`,
   `{{Apollo~n~Zeus|Athena|Hermes|Ares~g:gods}} and {{Dionysus|Dionysos|Bacchus~n~Zeus|Athena|Hermes|Ares~g:gods}}.`);
 Q(`Which of the two above represented individuality, rationality, culture, and masculinity?`,
@@ -371,8 +373,8 @@ Q(`Democracy replaces aristocratic/individual justice with what kind of justice?
 
 sec('tragedians', 'Euripides, Sophocles and Medea');
 Q(`What are the dates of Euripides's birth and death?`,
-  `Birth: {{480~y}} B.C.`,
-  `Death: {{406~y}} B.C.`);
+  `Birth: {{480~d}} B.C.`,
+  `Death: {{406~d}} B.C.`);
 Q(`What innovation did Sophocles introduce to drama?`,
   `He introduced the {{third~t~second|fourth|fifth|sixth}} actor to the play.`);
 Q(`What innovation did Euripides introduce to drama?`,
@@ -405,7 +407,7 @@ Q(`1 Timothy 2:15 says that women/wives are delivered from what when they raise 
 
 sec('plato', 'Plato and Socrates');
 Q(`What are the dates of Plato's birth and death?`,
-  `{{429~y}}-{{347~y}}B.C.`);
+  `{{429~d}}-{{347~d}}B.C.`);
 Q(`What is the name of the school that Plato founded after he returned to Athens? (1)`,
   `The {{Academy~n~Lyceum|Stoa|Garden|Museum}}.`);
 Q(`What is the name that Plato uses to describe the world that is more real than the (phenomenal) reality?`,
@@ -444,8 +446,8 @@ Q(`Unlike the local gods of Athens, what kind of god is Socrates's Daimonia?`,
 
 sec('virgil', "Virgil and The Aeneid");
 Q(`What are the dates of Virgil's birth and death?`,
-  `Birth: {{70~y}} B.C.`,
-  `Death: {{19~y}} B.C.`);
+  `Birth: {{70~d}} B.C.`,
+  `Death: {{19~d}} B.C.`);
 Q(`Name the two works that Virgil composed other than The Aeneid.`,
   `The {{Bucolics|Eclogues~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}. The {{Georgics~n~Metamorphoses|Odyssey|Fasti|Satyricon~g:virgil}}.`);
 Q(`Who commissioned Virgil to compose The Aeneid?`,
@@ -485,8 +487,8 @@ Q(`What Christian concept does this value resemble the most? (Hint: Romans 12:4f
 
 sec('ovid', 'Ovid and The Metamorphoses');
 Q(`What are the dates of Ovid's birth and death?`,
-  `Birth: {{43~y}}B.C.`,
-  `Death: {{17~y}}A.D.`);
+  `Birth: {{43~d}}B.C.`,
+  `Death: {{17~d}}A.D.`);
 Q(`What one word describes the time in which Ovid lived?`,
   `The time of {{peace~t~war|chaos|plague|famine}}.`);
 Q(`Ovid was known as the poet of what?`,
@@ -522,8 +524,8 @@ Q(`What kind of contemporary mythology is reflected in the episode of Pygmalion?
 
 sec('augustine', 'Augustine');
 Q(`What are the dates of Augustine's birth and death?`,
-  `Birth: {{345|354~y~354|335|365|375}} A.D.`,
-  `Death: {{430~y}} A.D.`);
+  `Birth: {{345|354~d~354|335|365|375}} A.D.`,
+  `Death: {{430~d}} A.D.`);
 Q(`What was the condition of the Roman Empire during Augustine's time?`,
   `{{Waning~t~Thriving|Expanding|Stable|Flourishing}}.`);
 Q(`What did Augustine study and teach?`,
@@ -560,8 +562,8 @@ Q(`What was the indirect instrument of Augustine's conversion?`,
 
 sec('dante', 'Dante and The Divine Comedy');
 Q(`What are the dates of Dante's birth and death?`,
-  `Birth: {{1265~y}} A.D.`,
-  `Death: {{1321~y}} A.D.`);
+  `Birth: {{1265~d}} A.D.`,
+  `Death: {{1321~d}} A.D.`);
 Q(`The Divine Comedy can be said to be the most complete expression of what in the medieval era?`,
   `Theological, {{political~t~economic|artistic|military|musical~g:dante}}, philosophical, and {{scientific~t~economic|artistic|military|musical~g:dante}} thought.`);
 Q(`Give the two reasons The Divine Comedy is called "comedy."`,
@@ -599,7 +601,7 @@ Q(`In what two ways does medieval theology deny the doctrine of total depravity?
 
 sec('gita', 'The Bhagavad-Gita');
 Q(`What is the approximate date of Bhagavad-Gita?`,
-  `{{1st|1|first~y~3rd|5th|8th|10th}} C. BC.`);
+  `{{1st|1|first~d~3rd|5th|8th|10th}} C. BC.`);
 Q(`What is the meaning of "Bhagavad-Gita"?`,
   `The {{Song~t~Book|Path|Prayer|Law}} of the {{Lord~t~Gods|Soul|Warrior|Universe}} .`);
 Q(`Name the persons that were influenced by the Gita. [Just the last name.]`,
@@ -646,8 +648,8 @@ sec('koran', 'The Koran and Islam');
 Q(`What is the meaning of "Koran"?`,
   `{{Recitation~t~Book|Law|Wisdom|Path}}`);
 Q(`Give the dates of Muhammad's birth and death.`,
-  `Birth: {{570~y}} A.D.`,
-  `Death: {{632~y}} A.D.`);
+  `Birth: {{570~d}} A.D.`,
+  `Death: {{632~d}} A.D.`);
 Q(`What is the nature of the Koran's revelation? What is the theological (Latin) term that describes it?`,
   `The {{exact~t~inspired|symbolic|approximate|paraphrased}} word of God.`,
   `{{Ipsissima|Ipissima|Ipsissima vox~t~Sola|Vox|Ex|Logos}} {{verba~t~scriptura|cathedra|Dei|vox}}.`);
@@ -682,6 +684,44 @@ Q(`What is the emphasis of the Koran?`,
   `{{Prophetic Tradition|Prophetic|Prophecy~p~Legal tradition|Historical narrative|Sacred ritual|Moral philosophy}} or the last days.`);
 Q(`What is the Koran's view of women compared to men?`,
   `{{Inferior~t~Equal|Superior|Identical|Similar}} to men.`);
+
+sec('confucius', 'Confucius');
+Q(`What are the dates of Confucius's birth and death?`,
+  `Birth: {{551~d}} B.C.`,
+  `Death: {{479~d}} B.C.`);
+Q(`Name the three characteristics of the waning days of the Chou Dynasty in which Confucius lived.`,
+  `Lack of {{central~t~federal|military|foreign|religious}} government.`,
+  `Degenerated {{feudalism~t~monarchy|democracy|tribalism|imperialism}}.`,
+  `{{Moral~t~Physical|Economic|Military|Cultural}} decay.`);
+Q(`What kind of official position did Confucius hold in the state of Lou?`,
+  `A minister of {{crime~t~war|finance|rites|agriculture}}.`);
+Q(`What one phrase best describes the Confucianism?`,
+  `A {{secular~t~religious|mystical|military|divine}} {{social~t~personal|political|natural|spiritual}} philosophy.`);
+Q(`With what two religious belief systems did Confucianism co-exist?`,
+  `{{Taoism|Daoism~n~Islam|Hinduism|Zoroastrianism|Judaism~g:cf}} and/or {{Buddhism~n~Islam|Hinduism|Zoroastrianism|Judaism~g:cf}}`);
+Q(`Confucianism seeks the unity of what two things?`,
+  `The {{social~t~moral|political|religious|legal}} norm and the {{natural~t~rational|ritual|political|legal}} behavior.`);
+Q(`The Confucianists' respect for tradition manifests in their preference for order over disorder. Name two other ways.`,
+  `{{Conservatism~t~Liberalism|Radicalism|Skepticism|Mysticism}}`,
+  `{{Ritual~t~Military|Commercial|Medical|Sacrificial}} observances.`);
+Q(`What are the four stages of the development of virtue?`,
+  `It is a {{learned~t~inherited|divine|random|forced}} pattern.`,
+  `It becomes {{spontaneous~t~forced|optional|mandatory|hesitant}}.`,
+  `It becomes one's {{desire~t~burden|fear|shame|sorrow}}.`,
+  `It becomes one's {{delight~t~burden|fear|shame|sorrow}}.`);
+Q(`What is the "Way" (Tao) in the state? What is it in learning?`,
+  `State: {{Order~t~War|Wealth|Freedom|Rebellion}}.`,
+  `Learning: {{Unifying~t~Divine|Hidden|Secret|Final}} principle.`);
+Q(`What are the four desires that the four disciples of Confucius had? Which one did Confucius endorse?`,
+  `{{Military~t~Economic|Political|Artistic|Religious}} might.`,
+  `{{Population~t~Wealth|Territorial|Moral|Cultural}} increase.`,
+  `{{Ceremonial~t~Military|Artistic|Scholarly|Political}} performance.`,
+  `{{Enjoyment~t~Fear|Denial|Renunciation|Pursuit}} of life.`,
+  `Confucius prefers #{{4|four~y~1|2|3|5}} above.`);
+Q(`Whereas Confucianism's "Golden Rule" promotes benevolence, what does the "Golden Rule" of the Bible promote?`,
+  `{{Love~t~Knowledge|Service|Worship|Wisdom}} of God and the neighbor.`);
+Q(`Why is the above (i.e. the answer to 36) so difficult (and exclusive only to the Christians as evidenced in the parable of the narrow and the broad gate)?`,
+  `Because it is only possible through the power of the {{Holy~t~Living|Eternal|Mighty|Ancient}} {{Spirit|Ghost~t~Scripture|Church|Word|Father}}.`);
 
 // ---- parsing, option building and grading (shared by the page and the node checks) ----
 function parseBank(bank) {
@@ -829,7 +869,7 @@ function buildOptions(parsed, seed) {
         return;
       }
       let dis = b.dis.slice();
-      if (b.kind === 'y' && dis.length < 3) {
+      if ((b.kind === 'y' || b.kind === 'd') && dis.length < 3) {
         const n = parseInt(b.answers[0], 10);
         if (!isNaN(n)) dis = autoNumbers(n, rng);
       }
@@ -842,11 +882,12 @@ function buildOptions(parsed, seed) {
 
 const EXAMS = [
   { n: 1, name: 'Multiple choice', blurb: 'Every blank is a multiple-choice question. Start here to get the answers in front of your eyes.', typed: () => false },
-  { n: 2, name: 'Years and names', blurb: 'Years, dates, numbers and proper names are typed in. Everything else stays multiple choice.', typed: k => k === 'y' || k === 'n' },
+  { n: 2, name: 'Years and names', blurb: 'Years, dates, numbers and proper names are typed in. Everything else stays multiple choice.', typed: k => k === 'y' || k === 'n' || k === 'd' },
   { n: 3, name: 'Names, years and terms', blurb: 'Single-word terms join the typed answers. Only the longer phrases are still multiple choice.', typed: k => k !== 'p' },
   { n: 4, name: 'Fill in with a word bank', blurb: 'Every blank is typed. Each section gives you a bank of answers (with a few decoys) to pull from.', typed: () => true, bank: true },
   { n: 5, name: 'Fill in, no help', blurb: 'Every blank is typed from memory, in the order of your study guide. Small typos are forgiven.', typed: () => true },
-  { n: 6, name: 'Final exam', blurb: 'Every blank typed, questions shuffled, and spelling must be exact. This is as hard as it gets.', typed: () => true, shuffle: true, strict: true }
+  { n: 6, name: 'Final exam', blurb: 'Every blank typed, questions shuffled, and spelling must be exact. This is as hard as it gets.', typed: () => true, shuffle: true, strict: true },
+  { n: 7, name: 'Dates drill', blurb: 'Only the dates: every birth and death year, century and approximate date, typed from memory. Other words in these questions are shown for you.', typed: () => true, only: k => k === 'd' }
 ];
 
 // ---- app ----
@@ -878,6 +919,11 @@ const EXAMS = [
 
   // ---------- helpers ----------
   const isTyped = (ex, b) => ex.typed(b.kind);
+  const incl = (ex, b) => !ex.only || ex.only(b.kind);
+  const eQS = ex => QS.filter(q => q.blanks.some(b => incl(ex, b)));
+  const eBL = ex => BLANKS.filter(b => incl(ex, b));
+  const qBl = (ex, q) => q.blanks.filter(b => incl(ex, b));
+  const exOf = () => EXAMS[route.n - 1];
   const optCache = {};
   function optionsFor(n, att) {
     const k = n + ':' + att.seed;
@@ -892,31 +938,33 @@ const EXAMS = [
   function newAttempt(n) {
     const seed = 1 + Math.floor(Math.random() * 1e9);
     const ex = EXAMS[n - 1];
-    let order = QS.map(q => q.id);
+    let order = eQS(ex).map(q => q.id);
     if (ex.shuffle) order = shuffled(order, mulberry32(seed));
     return { seed, order, answers: {}, flags: {}, idx: 0, elapsed: 0, status: 'in', ovr: {} };
   }
-  function qStatus(q, att) {
-    const have = q.blanks.filter(b => (att.answers[b.id] || '').trim() !== '').length;
-    return have === 0 ? '' : have === q.blanks.length ? 'done' : 'part';
+  function qStatus(q, att, ex) {
+    const bl = qBl(ex, q);
+    const have = bl.filter(b => (att.answers[b.id] || '').trim() !== '').length;
+    return have === 0 ? '' : have === bl.length ? 'done' : 'part';
   }
   function gradeAll(n, att) {
     const ex = EXAMS[n - 1];
     const per = {}, perQ = {}, perSec = {};
     let correct = 0;
     SECS.forEach(s => perSec[s.id] = { c: 0, t: 0 });
-    QS.forEach(q => {
+    eQS(ex).forEach(q => {
       const r = gradeQuestion(q, att.answers, b => isTyped(ex, b) && !ex.strict);
       let ok = 0;
-      q.blanks.forEach(b => {
+      const bl = qBl(ex, q);
+      bl.forEach(b => {
         const v = !!r[b.id] || !!att.ovr[b.id];
         per[b.id] = v; if (v) ok++;
         perSec[q.sec.id].t++; if (v) perSec[q.sec.id].c++;
       });
       correct += ok;
-      perQ[q.id] = ok === q.blanks.length ? 'ok' : ok === 0 ? 'bad' : 'part';
+      perQ[q.id] = ok === bl.length ? 'ok' : ok === 0 ? 'bad' : 'part';
     });
-    return { per, perQ, perSec, correct, total: BLANKS.length, pct: Math.round(correct / BLANKS.length * 100) };
+    return { per, perQ, perSec, correct, total: eBL(ex).length, pct: Math.round(correct / eBL(ex).length * 100) };
   }
 
   // ---------- routing ----------
@@ -924,8 +972,8 @@ const EXAMS = [
   let timerId = null, navOpen = false, filter = 'all', lastBlank = null;
 
   function parseHash() {
-    const m = /^#exam-([1-6])$/.exec(location.hash);
-    if (!m) return { screen: 'home' };
+    const m = /^#exam-(\d+)$/.exec(location.hash);
+    if (!m || +m[1] < 1 || +m[1] > EXAMS.length) return { screen: 'home' };
     const n = +m[1], att = store.attempts[n];
     return { screen: 'exam', n, mode: att && att.status === 'done' ? 'results' : 'intro' };
   }
@@ -945,18 +993,18 @@ const EXAMS = [
   }
 
   function counts(ex) {
-    const typed = BLANKS.filter(b => isTyped(ex, b)).length;
-    return { typed, mc: BLANKS.length - typed };
+    const all = eBL(ex), typed = all.filter(b => isTyped(ex, b)).length;
+    return { typed, mc: all.length - typed, qs: eQS(ex).length, all: all.length };
   }
 
   function viewHome() {
     const rungs = EXAMS.map(ex => {
       const att = store.attempts[ex.n], c = counts(ex);
-      const pctTyped = Math.round(c.typed / BLANKS.length * 100);
+      const pctTyped = Math.round(c.typed / c.all * 100);
       let status = '<span class="status">Not started</span>', label = 'Start exam';
       if (att && att.status === 'in') {
-        const done = QS.filter(q => qStatus(q, att) === 'done').length;
-        status = `<span class="status"><b>In progress</b> · ${done} of ${QS.length} answered</span>`; label = 'Resume';
+        const done = eQS(ex).filter(q => qStatus(q, att, ex) === 'done').length;
+        status = `<span class="status"><b>In progress</b> · ${done} of ${c.qs} answered</span>`; label = 'Resume';
       } else if (att && att.status === 'done') {
         const best = store.best[ex.n];
         status = `<span class="status">Best <b>${best}%</b> · ${store.tries[ex.n] || 1} attempt${(store.tries[ex.n] || 1) > 1 ? 's' : ''}</span>`; label = 'Review';
@@ -977,8 +1025,8 @@ const EXAMS = [
     return `<div class="wrap">
       <header class="hero">
         <div class="kicker">World Literature I · Final exam practice</div>
-        <h1>Six exams, one study guide</h1>
-        <p>Every exam asks the same ${QS.length} questions from your study guide, with the blanks exactly where they are on the page. Exam 1 is all multiple choice. Each exam after it takes more of the help away, until you are typing every answer from memory.</p>
+        <h1>${EXAMS.length} exams, one study guide</h1>
+        <p>Exams 1 to 6 ask the same ${QS.length} questions from your study guide, with the blanks exactly where they are on the page. Exam 1 is all multiple choice, and each exam after it takes more of the help away until you are typing every answer from memory. Exam 7 is a dates-only drill.</p>
         <div class="facts"><div><b>${QS.length}</b><span>questions</span></div><div><b>${BLANKS.length}</b><span>blanks to fill</span></div><div><b>${SECS.length}</b><span>sections</span></div></div>
       </header>
       <ol class="ladder">${rungs}</ol>
@@ -995,6 +1043,7 @@ const EXAMS = [
     const rules = [
       ex.typed({ kind: 'y' }) ? 'Years, names and other typed blanks are fill-in boxes. Capital letters and punctuation do not matter.' : 'Every blank is multiple choice. Pick one option for each blank.',
       c.mc && c.typed ? `${c.mc} blanks stay multiple choice. The other ${c.typed} are typed.` : '',
+      ex.only ? 'Only the dates are blanks. Names and other words in these questions are printed for you.' : '',
       ex.bank ? 'Each section has a word bank. Click a word to drop it into the blank you last used.' : '',
       ex.shuffle ? 'Questions appear in a random order, and there are no section hints.' : 'Questions follow the order of your study guide.',
       ex.strict ? 'Spelling must be exact. Capitals, articles and punctuation are still ignored.' : 'A one-letter typo in a longer word still counts as correct.',
@@ -1006,7 +1055,7 @@ const EXAMS = [
     else btns = `<button class="btn primary" data-act="start">Begin exam</button>`;
     return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)}</span>`, '')}
       <section class="intro"><div class="kicker">Exam ${n} of ${EXAMS.length}</div><h1>${esc(ex.name)}</h1><p class="lead">${esc(ex.blurb)}</p>
-        <div class="spec"><div><b>${QS.length}</b><span>questions</span></div><div><b>${c.typed}</b><span>typed blanks</span></div><div><b>${c.mc}</b><span>multiple choice blanks</span></div><div><b>None</b><span>time limit</span></div></div>
+        <div class="spec"><div><b>${c.qs}</b><span>questions</span></div><div><b>${c.typed}</b><span>typed blanks</span></div><div><b>${c.mc}</b><span>multiple choice blanks</span></div><div><b>None</b><span>time limit</span></div></div>
         <ul class="rules">${rules}</ul><div class="btnrow">${btns}</div></section></div>`;
   }
 
@@ -1015,6 +1064,7 @@ const EXAMS = [
     return segs.map(s => {
       if (s.t === 'text') return esc(s.v);
       const b = s.b, val = att.answers[b.id] || '';
+      if (!incl(ex, b)) return `<strong class="given">${esc(b.answers[0])}</strong>`;
       if (review) return reviewBlank(b, val, gr);
       if (isTyped(ex, b)) return `<input class="blank" type="text" id="b${b.id}" data-b="${b.id}" value="${esc(val)}" placeholder="${esc(b.ph ? b.ph + '…' : '')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(q.blanks.length > 1 ? 'Blank ' + b.n : 'Answer')}">`;
       const num = q.blanks.length > 1 ? `<span class="bn">${b.n}</span>` : '';
@@ -1025,9 +1075,8 @@ const EXAMS = [
   function viewTake(n) {
     const ex = EXAMS[n - 1], att = store.attempts[n];
     const q = QBY[att.order[att.idx]], opts = optionsFor(n, att);
-    const total = QS.length;
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
-    const mcBlanks = q.blanks.filter(b => !isTyped(ex, b));
+    const total = att.order.length;
+    const mcBlanks = qBl(ex, q).filter(b => !isTyped(ex, b));
     const lines = q.lines.map(segs => {
       const html = lineHtml(segs, q, att, ex, opts, false);
       return `<p>${html}</p>`;
@@ -1048,7 +1097,7 @@ const EXAMS = [
           <article class="qcard">
             <div class="qhead"><span class="qn">Question ${posLabel}</span><span class="sec">${esc(q.sec.title)}</span>
               <button class="flagbtn" data-act="flag" aria-pressed="${att.flags[q.id] ? 'true' : 'false'}">${ico.flag}<span>${att.flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
-              <span class="pts">${q.blanks.length} pt${q.blanks.length > 1 ? 's' : ''}</span></div>
+              <span class="pts">${qBl(ex, q).length} pt${qBl(ex, q).length > 1 ? 's' : ''}</span></div>
             <div class="qbody"><h2 class="prompt">${esc(q.prompt)}</h2><div class="lines">${lines}</div></div>
             ${choices ? `<div class="choices">${choices}</div>` : '<div style="height:18px"></div>'}
             <div class="qfoot"><button class="btn" data-act="prev" ${att.idx === 0 ? 'disabled' : ''}>${ico.left}Previous</button>
@@ -1063,10 +1112,10 @@ const EXAMS = [
 
   function navHtml(n, att) {
     const ex = EXAMS[n - 1];
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
+    const answered = att.order.filter(id => qStatus(QBY[id], att, ex) === 'done').length;
     let body = '';
     const btn = (qid, pos) => {
-      const q = QBY[qid], st = qStatus(q, att);
+      const q = QBY[qid], st = qStatus(q, att, ex);
       return `<button class="nb ${st} ${pos === att.idx ? 'cur' : ''} ${att.flags[qid] ? 'flag' : ''}" data-go="${pos}" aria-label="Question ${pos + 1}${st === 'done' ? ', answered' : st === 'part' ? ', partly answered' : ''}${att.flags[qid] ? ', flagged' : ''}">${pos + 1}</button>`;
     };
     if (ex.shuffle) {
@@ -1074,10 +1123,11 @@ const EXAMS = [
     } else {
       SECS.forEach(s => {
         const items = att.order.map((qid, pos) => ({ qid, pos })).filter(x => QBY[x.qid].sec.id === s.id);
+        if (!items.length) return;
         body += `<div class="nsec">${esc(s.title)}</div><div class="ngrid">${items.map(x => btn(x.qid, x.pos)).join('')}</div>`;
       });
     }
-    return `<h3>Questions</h3><div class="prog"><span id="progtxt">${answered} of ${QS.length} answered</span><div class="bar"><i id="progbar" style="width:${answered / QS.length * 100}%"></i></div></div>${body}
+    return `<h3>Questions</h3><div class="prog"><span id="progtxt">${answered} of ${att.order.length} answered</span><div class="bar"><i id="progbar" style="width:${answered / att.order.length * 100}%"></i></div></div>${body}
       <div class="legend"><span><i class="d"></i>Answered</span><span><i class="p"></i>Partly</span><span><i></i>Empty</span><span><i class="f"></i>Flagged</span></div>`;
   }
 
@@ -1097,7 +1147,8 @@ const EXAMS = [
   }
 
   function modalHtml(n, att) {
-    const empty = QS.filter(q => qStatus(q, att) !== 'done').length;
+    const ex = EXAMS[n - 1];
+    const empty = att.order.filter(id => qStatus(QBY[id], att, ex) !== 'done').length;
     const flagged = Object.keys(att.flags).filter(k => att.flags[k]).length;
     const bits = [];
     if (empty) bits.push(`${empty} question${empty > 1 ? 's are' : ' is'} not fully answered`);
@@ -1130,7 +1181,7 @@ const EXAMS = [
     const grade = g.pct >= 90 ? 'Excellent' : g.pct >= 75 ? 'Solid' : g.pct >= 60 ? 'Getting there' : 'Keep studying';
     const ringc = g.pct >= 75 ? 'var(--good)' : g.pct >= 60 ? 'var(--warn)' : 'var(--bad)';
     const next = n < EXAMS.length ? `<a class="btn ${g.pct >= 80 ? 'primary' : ''}" href="#exam-${n + 1}">Next: Exam ${n + 1}${ico.right}</a>` : '';
-    const secs = SECS.map(s => {
+    const secs = SECS.filter(s => g.perSec[s.id].t > 0).map(s => {
       const r = g.perSec[s.id], p = Math.round(r.c / r.t * 100);
       return `<div class="secrow"><span>${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="v">${r.c}/${r.t}</span></div>`;
     }).join('');
@@ -1139,9 +1190,9 @@ const EXAMS = [
       if (filter === 'missed' && st === 'ok') return '';
       if (filter === 'flagged' && !att.flags[qid]) return '';
       const lines = q.lines.map(segs => `<p>${lineHtml(segs, q, att, ex, null, true, { per: g.per, ovr: att.ovr })}</p>`).join('');
-      const notes = q.blanks.map(noteFor).filter(Boolean);
-      const okc = q.blanks.filter(b => g.per[b.id]).length;
-      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${q.blanks.length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
+      const notes = qBl(ex, q).map(noteFor).filter(Boolean);
+      const okc = qBl(ex, q).filter(b => g.per[b.id]).length;
+      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${qBl(ex, q).length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
         <h3 class="prompt">${esc(q.prompt)}</h3><div class="lines">${lines}</div>${notes.map(t => `<p class="rnote">${esc(t)}</p>`).join('')}</article>`;
     }).join('');
     const nothing = !list.trim() ? '<div class="empty">Nothing to show here. Nice work.</div>' : '';
@@ -1168,11 +1219,12 @@ const EXAMS = [
 
   // ---------- interactions ----------
   function refreshProgress(n, att) {
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
-    const pt = document.getElementById('progtxt'); if (pt) pt.textContent = answered + ' of ' + QS.length + ' answered';
-    const pb = document.getElementById('progbar'); if (pb) pb.style.width = (answered / QS.length * 100) + '%';
+    const ex = EXAMS[n - 1];
+    const answered = att.order.filter(id => qStatus(QBY[id], att, ex) === 'done').length;
+    const pt = document.getElementById('progtxt'); if (pt) pt.textContent = answered + ' of ' + att.order.length + ' answered';
+    const pb = document.getElementById('progbar'); if (pb) pb.style.width = (answered / att.order.length * 100) + '%';
     document.querySelectorAll('.nb').forEach(el => {
-      const pos = +el.dataset.go, q = QBY[att.order[pos]], st = qStatus(q, att);
+      const pos = +el.dataset.go, q = QBY[att.order[pos]], st = qStatus(q, att, ex);
       el.classList.toggle('done', st === 'done'); el.classList.toggle('part', st === 'part');
     });
     document.querySelectorAll('.chip').forEach(ch => {
@@ -1185,7 +1237,7 @@ const EXAMS = [
   }
   function goTo(n, idx) {
     const att = store.attempts[n];
-    att.idx = Math.max(0, Math.min(QS.length - 1, idx)); navOpen = false; save(); render();
+    att.idx = Math.max(0, Math.min(att.order.length - 1, idx)); navOpen = false; save(); render();
     window.scrollTo(0, 0);
     const first = root.querySelector('input.blank'); if (first) first.focus({ preventScroll: true });
   }
@@ -1211,7 +1263,7 @@ const EXAMS = [
       e.preventDefault();
       const all = Array.from(root.querySelectorAll('input.blank')), i = all.indexOf(el);
       if (i < all.length - 1) all[i + 1].focus();
-      else { const att = store.attempts[route.n]; if (att.idx < QS.length - 1) goTo(route.n, att.idx + 1); }
+      else { const att = store.attempts[route.n]; if (att.idx < att.order.length - 1) goTo(route.n, att.idx + 1); }
       return;
     }
     if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal) {

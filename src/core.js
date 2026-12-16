@@ -144,7 +144,7 @@ function buildOptions(parsed, seed) {
         return;
       }
       let dis = b.dis.slice();
-      if (b.kind === 'y' && dis.length < 3) {
+      if ((b.kind === 'y' || b.kind === 'd') && dis.length < 3) {
         const n = parseInt(b.answers[0], 10);
         if (!isNaN(n)) dis = autoNumbers(n, rng);
       }
@@ -157,9 +157,10 @@ function buildOptions(parsed, seed) {
 
 const EXAMS = [
   { n: 1, name: 'Multiple choice', blurb: 'Every blank is a multiple-choice question. Start here to get the answers in front of your eyes.', typed: () => false },
-  { n: 2, name: 'Years and names', blurb: 'Years, dates, numbers and proper names are typed in. Everything else stays multiple choice.', typed: k => k === 'y' || k === 'n' },
+  { n: 2, name: 'Years and names', blurb: 'Years, dates, numbers and proper names are typed in. Everything else stays multiple choice.', typed: k => k === 'y' || k === 'n' || k === 'd' },
   { n: 3, name: 'Names, years and terms', blurb: 'Single-word terms join the typed answers. Only the longer phrases are still multiple choice.', typed: k => k !== 'p' },
   { n: 4, name: 'Fill in with a word bank', blurb: 'Every blank is typed. Each section gives you a bank of answers (with a few decoys) to pull from.', typed: () => true, bank: true },
   { n: 5, name: 'Fill in, no help', blurb: 'Every blank is typed from memory, in the order of your study guide. Small typos are forgiven.', typed: () => true },
-  { n: 6, name: 'Final exam', blurb: 'Every blank typed, questions shuffled, and spelling must be exact. This is as hard as it gets.', typed: () => true, shuffle: true, strict: true }
+  { n: 6, name: 'Final exam', blurb: 'Every blank typed, questions shuffled, and spelling must be exact. This is as hard as it gets.', typed: () => true, shuffle: true, strict: true },
+  { n: 7, name: 'Dates drill', blurb: 'Only the dates: every birth and death year, century and approximate date, typed from memory. Other words in these questions are shown for you.', typed: () => true, only: k => k === 'd' }
 ];

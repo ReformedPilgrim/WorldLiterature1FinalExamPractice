@@ -27,6 +27,11 @@
 
   // ---------- helpers ----------
   const isTyped = (ex, b) => ex.typed(b.kind);
+  const incl = (ex, b) => !ex.only || ex.only(b.kind);
+  const eQS = ex => QS.filter(q => q.blanks.some(b => incl(ex, b)));
+  const eBL = ex => BLANKS.filter(b => incl(ex, b));
+  const qBl = (ex, q) => q.blanks.filter(b => incl(ex, b));
+  const exOf = () => EXAMS[route.n - 1];
   const optCache = {};
   function optionsFor(n, att) {
     const k = n + ':' + att.seed;
@@ -41,31 +46,33 @@
   function newAttempt(n) {
     const seed = 1 + Math.floor(Math.random() * 1e9);
     const ex = EXAMS[n - 1];
-    let order = QS.map(q => q.id);
+    let order = eQS(ex).map(q => q.id);
     if (ex.shuffle) order = shuffled(order, mulberry32(seed));
     return { seed, order, answers: {}, flags: {}, idx: 0, elapsed: 0, status: 'in', ovr: {} };
   }
-  function qStatus(q, att) {
-    const have = q.blanks.filter(b => (att.answers[b.id] || '').trim() !== '').length;
-    return have === 0 ? '' : have === q.blanks.length ? 'done' : 'part';
+  function qStatus(q, att, ex) {
+    const bl = qBl(ex, q);
+    const have = bl.filter(b => (att.answers[b.id] || '').trim() !== '').length;
+    return have === 0 ? '' : have === bl.length ? 'done' : 'part';
   }
   function gradeAll(n, att) {
     const ex = EXAMS[n - 1];
     const per = {}, perQ = {}, perSec = {};
     let correct = 0;
     SECS.forEach(s => perSec[s.id] = { c: 0, t: 0 });
-    QS.forEach(q => {
+    eQS(ex).forEach(q => {
       const r = gradeQuestion(q, att.answers, b => isTyped(ex, b) && !ex.strict);
       let ok = 0;
-      q.blanks.forEach(b => {
+      const bl = qBl(ex, q);
+      bl.forEach(b => {
         const v = !!r[b.id] || !!att.ovr[b.id];
         per[b.id] = v; if (v) ok++;
         perSec[q.sec.id].t++; if (v) perSec[q.sec.id].c++;
       });
       correct += ok;
-      perQ[q.id] = ok === q.blanks.length ? 'ok' : ok === 0 ? 'bad' : 'part';
+      perQ[q.id] = ok === bl.length ? 'ok' : ok === 0 ? 'bad' : 'part';
     });
-    return { per, perQ, perSec, correct, total: BLANKS.length, pct: Math.round(correct / BLANKS.length * 100) };
+    return { per, perQ, perSec, correct, total: eBL(ex).length, pct: Math.round(correct / eBL(ex).length * 100) };
   }
 
   // ---------- routing ----------
@@ -73,8 +80,8 @@
   let timerId = null, navOpen = false, filter = 'all', lastBlank = null;
 
   function parseHash() {
-    const m = /^#exam-([1-6])$/.exec(location.hash);
-    if (!m) return { screen: 'home' };
+    const m = /^#exam-(\d+)$/.exec(location.hash);
+    if (!m || +m[1] < 1 || +m[1] > EXAMS.length) return { screen: 'home' };
     const n = +m[1], att = store.attempts[n];
     return { screen: 'exam', n, mode: att && att.status === 'done' ? 'results' : 'intro' };
   }
@@ -94,18 +101,18 @@
   }
 
   function counts(ex) {
-    const typed = BLANKS.filter(b => isTyped(ex, b)).length;
-    return { typed, mc: BLANKS.length - typed };
+    const all = eBL(ex), typed = all.filter(b => isTyped(ex, b)).length;
+    return { typed, mc: all.length - typed, qs: eQS(ex).length, all: all.length };
   }
 
   function viewHome() {
     const rungs = EXAMS.map(ex => {
       const att = store.attempts[ex.n], c = counts(ex);
-      const pctTyped = Math.round(c.typed / BLANKS.length * 100);
+      const pctTyped = Math.round(c.typed / c.all * 100);
       let status = '<span class="status">Not started</span>', label = 'Start exam';
       if (att && att.status === 'in') {
-        const done = QS.filter(q => qStatus(q, att) === 'done').length;
-        status = `<span class="status"><b>In progress</b> · ${done} of ${QS.length} answered</span>`; label = 'Resume';
+        const done = eQS(ex).filter(q => qStatus(q, att, ex) === 'done').length;
+        status = `<span class="status"><b>In progress</b> · ${done} of ${c.qs} answered</span>`; label = 'Resume';
       } else if (att && att.status === 'done') {
         const best = store.best[ex.n];
         status = `<span class="status">Best <b>${best}%</b> · ${store.tries[ex.n] || 1} attempt${(store.tries[ex.n] || 1) > 1 ? 's' : ''}</span>`; label = 'Review';
@@ -126,8 +133,8 @@
     return `<div class="wrap">
       <header class="hero">
         <div class="kicker">World Literature I · Final exam practice</div>
-        <h1>Six exams, one study guide</h1>
-        <p>Every exam asks the same ${QS.length} questions from your study guide, with the blanks exactly where they are on the page. Exam 1 is all multiple choice. Each exam after it takes more of the help away, until you are typing every answer from memory.</p>
+        <h1>${EXAMS.length} exams, one study guide</h1>
+        <p>Exams 1 to 6 ask the same ${QS.length} questions from your study guide, with the blanks exactly where they are on the page. Exam 1 is all multiple choice, and each exam after it takes more of the help away until you are typing every answer from memory. Exam 7 is a dates-only drill.</p>
         <div class="facts"><div><b>${QS.length}</b><span>questions</span></div><div><b>${BLANKS.length}</b><span>blanks to fill</span></div><div><b>${SECS.length}</b><span>sections</span></div></div>
       </header>
       <ol class="ladder">${rungs}</ol>
@@ -144,6 +151,7 @@
     const rules = [
       ex.typed({ kind: 'y' }) ? 'Years, names and other typed blanks are fill-in boxes. Capital letters and punctuation do not matter.' : 'Every blank is multiple choice. Pick one option for each blank.',
       c.mc && c.typed ? `${c.mc} blanks stay multiple choice. The other ${c.typed} are typed.` : '',
+      ex.only ? 'Only the dates are blanks. Names and other words in these questions are printed for you.' : '',
       ex.bank ? 'Each section has a word bank. Click a word to drop it into the blank you last used.' : '',
       ex.shuffle ? 'Questions appear in a random order, and there are no section hints.' : 'Questions follow the order of your study guide.',
       ex.strict ? 'Spelling must be exact. Capitals, articles and punctuation are still ignored.' : 'A one-letter typo in a longer word still counts as correct.',
@@ -155,7 +163,7 @@
     else btns = `<button class="btn primary" data-act="start">Begin exam</button>`;
     return `<div class="wrap">${topbar(`Exam ${n} <span>· ${esc(ex.name)}</span>`, '')}
       <section class="intro"><div class="kicker">Exam ${n} of ${EXAMS.length}</div><h1>${esc(ex.name)}</h1><p class="lead">${esc(ex.blurb)}</p>
-        <div class="spec"><div><b>${QS.length}</b><span>questions</span></div><div><b>${c.typed}</b><span>typed blanks</span></div><div><b>${c.mc}</b><span>multiple choice blanks</span></div><div><b>None</b><span>time limit</span></div></div>
+        <div class="spec"><div><b>${c.qs}</b><span>questions</span></div><div><b>${c.typed}</b><span>typed blanks</span></div><div><b>${c.mc}</b><span>multiple choice blanks</span></div><div><b>None</b><span>time limit</span></div></div>
         <ul class="rules">${rules}</ul><div class="btnrow">${btns}</div></section></div>`;
   }
 
@@ -164,6 +172,7 @@
     return segs.map(s => {
       if (s.t === 'text') return esc(s.v);
       const b = s.b, val = att.answers[b.id] || '';
+      if (!incl(ex, b)) return `<strong class="given">${esc(b.answers[0])}</strong>`;
       if (review) return reviewBlank(b, val, gr);
       if (isTyped(ex, b)) return `<input class="blank" type="text" id="b${b.id}" data-b="${b.id}" value="${esc(val)}" placeholder="${esc(b.ph ? b.ph + '…' : '')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="${esc(q.blanks.length > 1 ? 'Blank ' + b.n : 'Answer')}">`;
       const num = q.blanks.length > 1 ? `<span class="bn">${b.n}</span>` : '';
@@ -174,9 +183,8 @@
   function viewTake(n) {
     const ex = EXAMS[n - 1], att = store.attempts[n];
     const q = QBY[att.order[att.idx]], opts = optionsFor(n, att);
-    const total = QS.length;
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
-    const mcBlanks = q.blanks.filter(b => !isTyped(ex, b));
+    const total = att.order.length;
+    const mcBlanks = qBl(ex, q).filter(b => !isTyped(ex, b));
     const lines = q.lines.map(segs => {
       const html = lineHtml(segs, q, att, ex, opts, false);
       return `<p>${html}</p>`;
@@ -197,7 +205,7 @@
           <article class="qcard">
             <div class="qhead"><span class="qn">Question ${posLabel}</span><span class="sec">${esc(q.sec.title)}</span>
               <button class="flagbtn" data-act="flag" aria-pressed="${att.flags[q.id] ? 'true' : 'false'}">${ico.flag}<span>${att.flags[q.id] ? 'Flagged' : 'Flag'}</span></button>
-              <span class="pts">${q.blanks.length} pt${q.blanks.length > 1 ? 's' : ''}</span></div>
+              <span class="pts">${qBl(ex, q).length} pt${qBl(ex, q).length > 1 ? 's' : ''}</span></div>
             <div class="qbody"><h2 class="prompt">${esc(q.prompt)}</h2><div class="lines">${lines}</div></div>
             ${choices ? `<div class="choices">${choices}</div>` : '<div style="height:18px"></div>'}
             <div class="qfoot"><button class="btn" data-act="prev" ${att.idx === 0 ? 'disabled' : ''}>${ico.left}Previous</button>
@@ -212,10 +220,10 @@
 
   function navHtml(n, att) {
     const ex = EXAMS[n - 1];
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
+    const answered = att.order.filter(id => qStatus(QBY[id], att, ex) === 'done').length;
     let body = '';
     const btn = (qid, pos) => {
-      const q = QBY[qid], st = qStatus(q, att);
+      const q = QBY[qid], st = qStatus(q, att, ex);
       return `<button class="nb ${st} ${pos === att.idx ? 'cur' : ''} ${att.flags[qid] ? 'flag' : ''}" data-go="${pos}" aria-label="Question ${pos + 1}${st === 'done' ? ', answered' : st === 'part' ? ', partly answered' : ''}${att.flags[qid] ? ', flagged' : ''}">${pos + 1}</button>`;
     };
     if (ex.shuffle) {
@@ -223,10 +231,11 @@
     } else {
       SECS.forEach(s => {
         const items = att.order.map((qid, pos) => ({ qid, pos })).filter(x => QBY[x.qid].sec.id === s.id);
+        if (!items.length) return;
         body += `<div class="nsec">${esc(s.title)}</div><div class="ngrid">${items.map(x => btn(x.qid, x.pos)).join('')}</div>`;
       });
     }
-    return `<h3>Questions</h3><div class="prog"><span id="progtxt">${answered} of ${QS.length} answered</span><div class="bar"><i id="progbar" style="width:${answered / QS.length * 100}%"></i></div></div>${body}
+    return `<h3>Questions</h3><div class="prog"><span id="progtxt">${answered} of ${att.order.length} answered</span><div class="bar"><i id="progbar" style="width:${answered / att.order.length * 100}%"></i></div></div>${body}
       <div class="legend"><span><i class="d"></i>Answered</span><span><i class="p"></i>Partly</span><span><i></i>Empty</span><span><i class="f"></i>Flagged</span></div>`;
   }
 
@@ -246,7 +255,8 @@
   }
 
   function modalHtml(n, att) {
-    const empty = QS.filter(q => qStatus(q, att) !== 'done').length;
+    const ex = EXAMS[n - 1];
+    const empty = att.order.filter(id => qStatus(QBY[id], att, ex) !== 'done').length;
     const flagged = Object.keys(att.flags).filter(k => att.flags[k]).length;
     const bits = [];
     if (empty) bits.push(`${empty} question${empty > 1 ? 's are' : ' is'} not fully answered`);
@@ -279,7 +289,7 @@
     const grade = g.pct >= 90 ? 'Excellent' : g.pct >= 75 ? 'Solid' : g.pct >= 60 ? 'Getting there' : 'Keep studying';
     const ringc = g.pct >= 75 ? 'var(--good)' : g.pct >= 60 ? 'var(--warn)' : 'var(--bad)';
     const next = n < EXAMS.length ? `<a class="btn ${g.pct >= 80 ? 'primary' : ''}" href="#exam-${n + 1}">Next: Exam ${n + 1}${ico.right}</a>` : '';
-    const secs = SECS.map(s => {
+    const secs = SECS.filter(s => g.perSec[s.id].t > 0).map(s => {
       const r = g.perSec[s.id], p = Math.round(r.c / r.t * 100);
       return `<div class="secrow"><span>${esc(s.title)}</span><div class="bar"><i style="width:${p}%"></i></div><span class="v">${r.c}/${r.t}</span></div>`;
     }).join('');
@@ -288,9 +298,9 @@
       if (filter === 'missed' && st === 'ok') return '';
       if (filter === 'flagged' && !att.flags[qid]) return '';
       const lines = q.lines.map(segs => `<p>${lineHtml(segs, q, att, ex, null, true, { per: g.per, ovr: att.ovr })}</p>`).join('');
-      const notes = q.blanks.map(noteFor).filter(Boolean);
-      const okc = q.blanks.filter(b => g.per[b.id]).length;
-      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${q.blanks.length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
+      const notes = qBl(ex, q).map(noteFor).filter(Boolean);
+      const okc = qBl(ex, q).filter(b => g.per[b.id]).length;
+      return `<article class="rv ${st}"><div class="rh"><b>Question ${pos + 1}</b><span>${esc(q.sec.title)}</span><span class="tag">${okc} / ${qBl(ex, q).length}</span>${att.flags[qid] ? '<span>Flagged</span>' : ''}</div>
         <h3 class="prompt">${esc(q.prompt)}</h3><div class="lines">${lines}</div>${notes.map(t => `<p class="rnote">${esc(t)}</p>`).join('')}</article>`;
     }).join('');
     const nothing = !list.trim() ? '<div class="empty">Nothing to show here. Nice work.</div>' : '';
@@ -317,11 +327,12 @@
 
   // ---------- interactions ----------
   function refreshProgress(n, att) {
-    const answered = QS.filter(x => qStatus(x, att) === 'done').length;
-    const pt = document.getElementById('progtxt'); if (pt) pt.textContent = answered + ' of ' + QS.length + ' answered';
-    const pb = document.getElementById('progbar'); if (pb) pb.style.width = (answered / QS.length * 100) + '%';
+    const ex = EXAMS[n - 1];
+    const answered = att.order.filter(id => qStatus(QBY[id], att, ex) === 'done').length;
+    const pt = document.getElementById('progtxt'); if (pt) pt.textContent = answered + ' of ' + att.order.length + ' answered';
+    const pb = document.getElementById('progbar'); if (pb) pb.style.width = (answered / att.order.length * 100) + '%';
     document.querySelectorAll('.nb').forEach(el => {
-      const pos = +el.dataset.go, q = QBY[att.order[pos]], st = qStatus(q, att);
+      const pos = +el.dataset.go, q = QBY[att.order[pos]], st = qStatus(q, att, ex);
       el.classList.toggle('done', st === 'done'); el.classList.toggle('part', st === 'part');
     });
     document.querySelectorAll('.chip').forEach(ch => {
@@ -334,7 +345,7 @@
   }
   function goTo(n, idx) {
     const att = store.attempts[n];
-    att.idx = Math.max(0, Math.min(QS.length - 1, idx)); navOpen = false; save(); render();
+    att.idx = Math.max(0, Math.min(att.order.length - 1, idx)); navOpen = false; save(); render();
     window.scrollTo(0, 0);
     const first = root.querySelector('input.blank'); if (first) first.focus({ preventScroll: true });
   }
@@ -360,7 +371,7 @@
       e.preventDefault();
       const all = Array.from(root.querySelectorAll('input.blank')), i = all.indexOf(el);
       if (i < all.length - 1) all[i + 1].focus();
-      else { const att = store.attempts[route.n]; if (att.idx < QS.length - 1) goTo(route.n, att.idx + 1); }
+      else { const att = store.attempts[route.n]; if (att.idx < att.order.length - 1) goTo(route.n, att.idx + 1); }
       return;
     }
     if (!(el.tagName === 'INPUT' && el.type === 'text') && !route.modal) {
